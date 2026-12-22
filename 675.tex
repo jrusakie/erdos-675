@@ -1,0 +1,335 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=26mm,outer=26mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern,xcolor,fancyhdr,microtype,hyperref,enumitem}
+\definecolor{ink}{HTML}{172C3C}
+\definecolor{accent}{HTML}{04645D}
+\definecolor{dim}{HTML}{4B6070}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\setlist{itemsep=3pt,topsep=5pt,parsep=0pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dim}ERD\H OS PROBLEM \#\problemid}
+\fancyhead[R]{\small\sffamily\color{dim}\runningtitle}
+\fancyfoot[L]{\small\color{dim}J. Rusakiewicz Serna\enspace$\cdot$\enspace Research draft\enspace$\cdot$\enspace December 2026}
+\fancyfoot[R]{\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\topmatter}[2]{%
+\thispagestyle{fancy}
+\begin{flushleft}
+{\sffamily\bfseries\Large\color{ink}#1\par}
+\vspace{8pt}
+{\sffamily\color{accent}Juan Rusakiewicz Serna\quad\textnormal{\small with AI assistance, as described below}\par}
+\end{flushleft}
+\vspace{3pt}
+\noindent\textbf{Abstract.} #2\par\medskip}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\providecommand{\abs}[1]{\lvert#1\rvert}
+\providecommand{\set}[1]{\{#1\}}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=9000\clubpenalty=9000
+\raggedbottom
+\newcommand{\problemid}{675}
+\newcommand{\runningtitle}{TRANSLATIONS AND PRIME PARTITIONS}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\E}{\mathcal E}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\hatf}{\widehat f}
+\newcommand{\ind}{\mathbf1}
+\hypersetup{pdftitle={Translations of sums of two squares and sparse changes of prime partitions},pdfauthor={Juan Rusakiewicz Serna}}
+\begin{document}
+\topmatter{Translations of sums of two squares\\and sparse changes of prime partitions}
+{The initial block of length nine of the sums of two squares recurs at arbitrarily large square shifts divisible by any prescribed integer. For general $n$ we give a variational bound on the size of any return. A radial test function gives $\log t\ge(0.2877755\ldots-o(1))n^{2/3}$. For the prime partition question we construct an involution moving arbitrarily few primes, in a precise counting sense, which gives simultaneous control of the prime divisors of several linear forms. It preserves counts of every prime set up to one. We also give a separate elementary construction in Lean for both sides of a partition. Recurrence for sums of two squares at every length remains open.}
+
+\section{Setting and prior work}
+Write $\E=\{u^2+v^2:u,v\in\Z\}$ and let $\PP$ denote the primes. A positive integer $t$ is an $n$-return for $A$ if
+\[
+             a\in A\ \Longleftrightarrow\ a+t\in A\qquad(1\le a\le n).
+\]
+The translation property requires such a $t$ for each $n$. Erd\H os \cite{erdos,fc} asked about $\E$ and about the positive integers $\langle P\rangle$ having all prime factors in $P\subseteq\PP$, where $P$ and $\PP\setminus P$ must each have $\gg x/\log x$ members up to $x$. These are parts (i) and (ii) here. A separate paper in this repository treats the squarefree question.
+
+Liu \cite{liu} used two representatives of a residue to obstruct small returns for $\E$. Gupta \cite{gupta} used a conic and the Weil bound to obtain
+$\log t\ge(1/2-o(1))(n/16)^{2/3}$, and gave a polynomial family of returns up to length seven, a table of least shifts through length 52 and a conditional existence proof via Dickson's conjecture. Section~\ref{s:pell} extends the infinite-family result. Section~\ref{s:lower} improves the constant in the same exponent by allowing weights with negative tails.
+
+Price \cite{price} announced a partition with prescribed proportions. Yu \cite{yu} gave an elementary averaging proof for equal proportions. We take these as prior work on part (ii). Sections~\ref{s:sparse}--\ref{s:application} give a simultaneous construction by very sparse transpositions. The proof in Section~\ref{s:lean} adapts Yu's averaging method for a different quantitative result and supplies the Lean solution of the formulation in \cite{fc}.
+
+\section{An infinite family of exact returns}\label{s:pell}
+\begin{thm}\label{t:pell}
+For any $M\ge1$ there are arbitrarily large squares $t$ divisible by $M$ which are $9$-returns for $\E$.
+\end{thm}
+\begin{proof}
+Take $x+y\sqrt{17}=(33+8\sqrt{17})^j$ with $j>0$, so $x^2-17y^2=1$. The step on the column $(x,y)$ has rows $(33,136)$ and $(8,33)$ and determinant one. Hence modulo $34M$ the orbit of $(1,0)$ is periodic from the start. At positive multiples of its period, $x=17c+1$ and $2M\mid y$, with $y$ unbounded. Set $t=36y^2$. The positive positions have the following representations of $t+a$ as $u^2+v^2$.
+\[
+ \begin{array}{c|c|c}
+  a&u&v\\\hline
+  1,4,9&\sqrt a&6y\\
+  2&x+y&x-y\\
+  5&6c+2&24c+1\\
+  8&6c-2&24c+2
+ \end{array}
+\]
+For the last two rows use $17c^2+2c=y^2$. The missing positions $3,6,7$ are impossible modulo eight and $8\mid t$. Both implications follow.
+\end{proof}
+
+The same family preserves many positions outside this short word. For instance, whenever $17a-36=m^2$ with $a>0$, one has
+\[
+               17(t+a)=(6x)^2+m^2 .
+\]
+Since $17\equiv1\bmod4$, the two-squares criterion gives $t+a\in\E$, also valid at $t=0$. All squares are preserved simultaneously. A prescribed finite set of negative positions can be kept negative by putting suitable prime powers in $M$. Indeed for $a\notin\E$, some $p\equiv3\bmod4$ has $v_p(a)$ odd, and $p^{1+v_p(a)}\mid M$ suffices.
+
+\section{A variational obstruction to small shifts}\label{s:lower}
+Call a prime $p\equiv3\bmod4$ inert. We use only the forward implication $a\in\E\Rightarrow a+t\in\E$ on $[1,n]$ in this section. If $p\mid a+t$ with $a\in\E$ there, then $p^2\mid a+t$. In particular two distinct such $a$ congruent to $-t\bmod p$ in $[1,\min(n,p^2)]$ are impossible \cite[Lemma 7]{liu}.
+
+\begin{lem}\label{l:small}
+If $p$ is inert and $p^{2r}\le n$, then $p^{2r}\mid t$.
+\end{lem}
+\begin{proof}
+First suppose $p^2\le n$. Every residue modulo $p$ is a sum of two squares by the pigeonhole principle. If $-t\not\equiv0\bmod p$, write it as $u^2+v^2\bmod p$ with $0\le v\le u\le(p-1)/2$. Then $u>0$ and
+\[
+            0<u^2+v^2<(p-u)^2+v^2\le p^2.
+\]
+This gives the forbidden pair. Thus $p\mid t$, and taking $a=p^2$ gives $p^2\mid t$. If $p^{2j}\mid t$, apply the same argument to $t/p^{2j}$ up to $\lfloor n/p^{2j}\rfloor$, using $m\in\E\Longleftrightarrow p^{2j}m\in\E$. This proves the assertion by induction. See also Gupta's prime-power analysis \cite{gupta}.
+\end{proof}
+
+Use the transform $\hatf(\xi)=\int_{\R^2} f(v)e^{-2\pi i v\cdot\xi}\,dv$. For a real Schwartz function satisfying $f(v)\le0$ when $|v|>1$ and $\hatf(0)>0$, put
+\[
+                  C(f)=\left(\frac{\hatf(0)}{2\|\hatf\|_1}\right)^{2/3}.
+\]
+\begin{thm}\label{t:fourier}
+For any such $f$ and any $0<\eps<1$, all inert primes up to $(1-\eps)C(f)n^{2/3}$ divide $t$ once $n$ is sufficiently large, uniformly in $t$. Consequently
+\[
+       \log t\ge\left(\tfrac12\sup_f C(f)-o(1)\right)n^{2/3}.
+\]
+In particular $\tfrac12 C(f)=\tfrac12(\pi/(6(1+4\e^{-3})))^{2/3}=0.2877755073\ldots$ is admissible.
+\end{thm}
+\begin{proof}
+By Lemma~\ref{l:small} it suffices to take $p>\sqrt n$. For $r\in\Fp^\times$ and $h=(h_1,h_2)\in\Z^2$ let
+\[
+ K_r(h)=\sum_{\substack{v\in\Fp^2\\v_1^2+v_2^2=r}} e_p(h\cdot v),\qquad
+ e_p(z)=\exp(2\pi iz/p).
+\]
+Inserting the additive character for the constraint and completing two squares gives
+\[
+ K_r(h)=p\,\ind_{h\equiv0\bmod p}
+    -\sum_{b\in\Fp^\times}e_p\left(-br-\frac{h_1^2+h_2^2}{4b}\right).
+\]
+Indeed the two quadratic Gauss sums have product $-p$ for an inert prime. This follows also by multiplying a Gauss sum by its conjugate to get $p$ and using that negation exchanges squares and nonsquares. Thus $K_r(h)=p+1$ for $p\mid h$ coordinatewise. Otherwise $h_1^2+h_2^2\ne0\bmod p$, and Weil's bound \cite{weil} gives $|K_r(h)|\le2\sqrt p$.
+
+Put $\delta=\sqrt n/p$. Poisson summation on the residue lattices gives
+\begin{align*}
+ W_r&=\sum_{\substack{v\in\Z^2\\ |v|^2\equiv r\bmod p}} f(v/\sqrt n)
+  =\delta^2\sum_{h\in\Z^2}\hatf(\delta h)K_r(h)\\
+ &\ge\frac{n(p+1)}{p^2}\big(\hatf(0)+O_f(n^{-2})\big)
+           -2\sqrt p\,\delta^2\sum_{h\in\Z^2}|\hatf(\delta h)|.
+\end{align*}
+The error in parentheses accounts for nonzero multiples of $p$ and follows from rapid decay. The last Riemann sum with its $\delta^2$ factor is bounded for $0<\delta\le1$ and tends to $\|\hatf\|_1$ as $\delta\to0$, again by rapid decay. For $\sqrt n<p\le n^{3/5}$ the entire subtracted term is $o(n/p)$. For larger $p$ we have $\delta\le n^{-1/10}$. By the definition of $C(f)$ the ratio of this term to $(n/p)\hatf(0)$ is at most $(1-\eps)^{3/2}+o(1)$. In both ranges
+\[
+                         W_r\gg_{\eps,f} n/p\gg_{\eps,f} n^{1/3}.
+\]
+Terms beyond the disk are nonpositive. Each individual norm $1\le m\le n$ contributes at most $\|f\|_\infty r_2(m)\le4\|f\|_\infty d(m)=n^{o(1)}$ using the two-squares representation formula and the divisor bound. Hence at least two distinct norms occur in the disk. If $p\nmid t$, take $r=-t\bmod p$, contradicting the pair obstruction because $n<p^2$.
+
+Now sum $\log p$ over the forced inert primes using the prime number theorem in the progression $3\bmod4$. Take fixed $f$ and then let $\eps$ decrease to zero. The supremum is finite since $\hatf(0)\le\pi\|f\|_\infty\le\pi\|\hatf\|_1$.
+
+For the explicit value choose $f(v)=(1-|v|^2)(1+3|v|^2)\exp(-3|v|^2)$. Differentiating the transform of $\exp(-a|v|^2)$ twice with respect to $a$ and evaluating at $a=3$ gives
+\[
+ \hatf(\xi)=\frac{\pi}{3}(1-u/3)(1+u)e^{-u},
+ \qquad u=\frac{\pi^2|\xi|^2}{3}.
+\]
+In polar coordinates $\|\hatf\|_1=\int_0^\infty|(1-u/3)(1+u)|e^{-u}\,du$. The signed integral is $1$ and its signed tail from $3$ on is $-2e^{-3}$. Thus $\|\hatf\|_1=1+4e^{-3}$, as claimed.
+\end{proof}
+
+
+\section{Simultaneous control by sparse transpositions}\label{s:sparse}
+For a set $S$ of primes let $S(x)=|S\cap[1,x]|$. We call $S$ available if for every fixed positive integer $D$ and all sufficiently large $u$ there is a member of $S$ in
+\[
+                        (u,u+u/(\log u)^D].
+\]
+The starting point can depend on $D$ and $S$. Every reduced residue class of primes for a fixed modulus is available by the prime number theorem in arithmetic progressions with logarithmic savings \cite[Theorem 11.5]{kedlaya}. Indeed the main term for the interval has order $u/(\log u)^{D+1}$ and the error can be taken $O(u/(\log u)^{D+2})$.
+
+\begin{thm}\label{t:swap}
+Let $\mathcal S$ be a countable collection of available sets, $h:[2,\infty)\to[0,\infty)$ any function tending to infinity and $B\ge2$. There is an involution $\sigma$ of the primes fixing $p\le B$ with the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item The number of moved primes up to $x$ is at most $h(x)$ for every $x\ge2$. For every fixed $A>0$, $|\sigma(p)-p|\le p/(\log p)^A$ for all sufficiently large $p$.
+ \item For \emph{every} subset $S$ of the primes and every $x$, $|\sigma^{-1}(S)(x)-S(x)|\le1$.
+ \item Given finitely many distinct positive rationals $\lambda_i$, any choices $S_i\in\mathcal S$ and any integer $M\ge1$, there exist arbitrarily large positive multiples $t$ of $M$ such that all
+ \[
+                       1+\lambda_i t
+ \]
+ are pairwise coprime squarefree integers greater than one, and each prime divisor $p$ of the $i$th integer satisfies $\sigma(p)\in S_i$. Their least prime divisors can be required to exceed any fixed threshold.
+\end{enumerate}
+\end{thm}
+
+Two ingredients will be used. The first is a simple form of Brun's sieve, included to keep track of the number of primes a single request can move. The second keeps the short exchange intervals disjoint.
+
+\begin{lem}\label{l:brun}
+Let $A_1,\ldots,A_k$ be fixed positive integers. For some $\delta>0$ depending only on $k$, and all large $X$, at least $X/(\log X)^{C_k}$ integers $X\le s<2X$ have every prime factor of $\prod_i(1+A_i s)$ greater than $z=X^\delta$.
+\end{lem}
+\begin{proof}
+A prime excludes $\rho(p)\le\min(k,p-1)$ classes, since $s=0$ survives. Use the bands $\mathcal P_j=(z^{2^{-j-1}},z^{2^{-j}}]$ of primes, $j\ge0$, until the upper endpoint is below $2$. There are $J=O(\log\log X)$ bands. In every band $\sum1/p\le4$. Indeed for $(Y,Y^2]$, $m=\lfloor Y^2\rfloor\ge2$, we have
+\[
+  \frac m2\sum_{p\le m}\frac{\log p}p
+      \le\sum_{p\le m}\left\lfloor\frac mp\right\rfloor\log p
+      \le\log(m!)\le m\log m.
+\]
+Use $\log p>\log Y$ in the band.
+
+Let $I_j$ indicate that no exclusion in the band occurs. Write $U_j,L_j$ for inclusion-exclusion truncated at $R_j=R+2j$ and $R_j+1$ respectively, with $R$ a large even constant. Then $0\le I_j\le U_j$ and $L_j\le I_j$. Telescoping the product gives the pointwise lower bound
+\begin{equation}\label{eq:bands}
+     \prod_j I_j\ge\prod_j U_j-\sum_j (U_j-L_j)\prod_{\ell\ne j}U_\ell.
+\end{equation}
+In the model of independent uniform residues modulo the primes, set $v_j=\EE I_j=\prod_{\mathcal P_j}(1-\rho(p)/p)$. Since $\rho(p)/p\le k/(k+1)$ and the sum of these probabilities is at most $4k$, $v_j\ge e^{-4k(k+1)}$. Also
+\[
+ \EE(U_j-L_j)\le\frac{(4k)^{R_j+1}}{(R_j+1)!}.
+\]
+Take $R$ so the sum of the latter bounds divided by $e^{-4k(k+1)}$ is at most $1/2$, even with infinitely many bands. By independence the mean of the right side of \eqref{eq:bands} is at least $\frac12\prod_j v_j\gg(\log X)^{-C'_k}$.
+
+Every term after expansion corresponds to a squarefree $d$ with
+\[
+           d\le z^{\sum_{j\ge0}(R+2j+1)2^{-j}}=z^{2R+6}.
+\]
+Take $\delta=1/(8R+24)$. The Chinese remainder theorem gives the model mean times $X$ for the sum of each such term over the integer interval, with absolute error at most $k^{\omega(d)}$ up to an absolute factor, where $\omega$ counts distinct prime factors. A given $d$ occurs at most $1+J$ times before collection. As $k^{\omega(d)}\ll_k d$ by separating primes below $k$, the total error is $O_k((1+J)X^{1/2})$. This is negligible. Raising the logarithmic exponent absorbs the implicit constant.
+\end{proof}
+
+\begin{lem}\label{l:apart}
+If the $A_i$ are distinct, the choices in Lemma~\ref{l:brun} can also be required to have squarefree product and to satisfy
+\[
+              q-p>p/(\log p)^D
+\]
+for any two prime factors $p<q$ of that product, provided $D>C_k+2$ is fixed.
+\end{lem}
+\begin{proof}
+A prime factor common to two forms divides $A_i-A_j$, impossible for large $X$ among the sieved values. The number of choices lost to $p^2\mid 1+A_is$ with $p>z$ is $O(X/z+\sqrt X)$ by summing $X/p^2+1$ for $p\ll\sqrt X$. Constants in this proof may depend on all the fixed parameters.
+
+Group close pairs dyadically, $P\le p<2P$ with $P\gg z$ and $q-p\le p/(\log p)^D$. Put $L=(\log X)^D$, so $0<q-p\ll P/L$. For $P\le C\sqrt X$ a fixed pair and assignment to two forms, possibly the same, account for $O(X/P^2+1)$ integers by the Chinese remainder theorem. There are $O(P^2/L)$ candidate pairs of integers, giving $O(X/L)$ lost per band.
+
+Take $C$ large enough that for $P>C\sqrt X$ the two primes cannot be on the same form. Write
+\[
+  1+A_i s=pu,\qquad 1+A_j s=qv,\qquad
+  A_j u p-A_i v q=A_j-A_i.
+\]
+Here $u,v\asymp X/P$. The last equation gives
+\[
+                0<|A_j u-A_i v|\ll (X/P)/L.
+\]
+For the upper bound divide $|A_j-A_i|+A_i v(q-p)$ by $p$. Equality of the two coefficients is impossible, since their common value would exceed $|A_j-A_i|$ and divide it. For each of $O(X/P)$ choices of $u$ the nonzero integer difference has $O((X/P)/L)$ choices and fixes $v$. Moreover $\gcd(A_j u,A_i v)$ divides $A_j-A_i$. On the displayed line the possible $p$ are spaced by $\gg X/P$, so there are $O(1+P^2/X)$ pairs for these $u,v$. Each gives at most one $s$. This is again a loss $O(X/L)$ per band. Summing over $O(\log X)$ bands proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:swap}]
+List all finite requests in (c), each infinitely often. At step $j$ enlarge $M$ to a multiple $M'$ clearing all denominators and put $A_i=M'\lambda_i$. Apply both lemmas with $D>\max(j,C_k+2)$ and $X$ arbitrarily large. Take $t=M's$. The number of prime factors to deal with is at most $2k/\delta$ for large $X$, by size and the lower cutoff $X^\delta$.
+
+If a factor $p$ of the $i$th form does not already belong to $S_i$, interchange it with a prime of $S_i$ in $(p,p+p/(\log p)^D]$. The exchange intervals are disjoint by Lemma~\ref{l:apart}. Choose $X$ so large that they lie above $B$, above all primes processed earlier (including those left fixed), and above the step index. Require also $h(u)$ to exceed the number moved so far plus $4k/\delta$ for every $u\ge X^\delta$. This is possible even for nonmonotone $h$. The rest of the primes stay fixed forever if never interchanged. The resulting disjoint transpositions give (a) and (c). An initial segment cuts through at most one exchange interval, which proves (b).
+\end{proof}
+
+
+\section{Consequences and the unresolved limit}\label{s:application}
+\begin{cor}\label{c:two}
+For every $0<\alpha<1$ there is a partition of the primes into $P,Q$ such that
+\[
+ |P(x)-\alpha\pi(x)|\le2,\qquad |Q(x)-(1-\alpha)\pi(x)|\le2 ,
+\]
+and both $\langle P\rangle$ and $\langle Q\rangle$ have the translation property. More precisely, every assignment of one of the two colours to each $a\in[1,n]$ can be realized by a common $t$, with the factors of $1+t/a$ all of the assigned colour. These cofactors are squarefree, pairwise coprime and can avoid any fixed finite set of primes.
+\end{cor}
+\begin{proof}
+Colour the $i$th prime red if $\lfloor\alpha i\rfloor>\lfloor\alpha(i-1)\rfloor$, blue otherwise, starting at $i=1$. Both sets are available, since a bounded number of consecutive primes suffices to see both colours and the intervals in the availability definition contain unboundedly many primes. Apply Theorem~\ref{t:swap} to these two sets and take their inverse images as $P,Q$. The count estimate follows from (b). Use $\lambda_a=1/a$ in (c). Assigning every position to $P$ gives $a+t=a(1+t/a)$ and all valuations at primes outside $P$ are preserved. Thus membership in $\langle P\rangle$ is preserved in both directions. Assign every position to $Q$ for the other conclusion.
+\end{proof}
+
+The two sets need different return times, since $1$ belongs to both semigroups and their intersection is $\{1\}$. The theorem also applies to the countable collection of all reduced residue classes of primes for all fixed moduli. A single permutation then works for all those requests.
+
+Define the modified set
+\[
+ \E^\sigma=\{m\ge1:\ v_p(m)\ \text{is even whenever }\sigma(p)\equiv3\bmod4\}.
+\]
+Write $A(x)$ also for the count of positive integers up to $x$ in a set $A$.
+\begin{cor}\label{c:approx}
+For any $\eps>0$, any $B\ge2$ and any $h$ as in Theorem~\ref{t:swap} there is an involution as in that theorem such that $\E^\sigma$ agrees with $\E$ through $B$ and
+\[
+           (\E^\sigma\triangle\E)(x)\le\eps\,\E(x)\qquad(x\ge1).
+\]
+For every $n$ and every subset $C\subseteq\E^\sigma\cap[1,n]$, there are arbitrarily large $t$ with
+\[
+            \{1\le a\le n:a+t\in\E^\sigma\}=C.
+\]
+In particular $\E^\sigma$ has the translation property.
+\end{cor}
+\begin{proof}
+Use the two odd classes modulo four and decrease $h$ to $\min(h(x),x^{1/4})$. We may take the initial fixed segment as large as we wish. For the translated pattern choose $1+t/a$ with factors mapped to $1\bmod4$ when $a\in C$ and to $3\bmod4$ otherwise. Require all factors to exceed $n$. An allowed position stays allowed, and a position outside $C$ acquires at least one tested prime to exponent one. Indeed its cofactor is squarefree, greater than one and coprime to $a$.
+
+For the comparison, let $U$ be the moved primes. By dyadic summation, $\sum_{p\in U}p^{-1/2}$ can be made arbitrarily small by increasing the initial segment. Each member of $\E^\sigma\setminus\E$ is of the form $db$ with $d>1$ supported on $U$ and $b\in\E$, by removing its entire $U$-part. Each positive member of $\E\setminus\E^\sigma$ has the same description, since one can divide by a moved prime with odd valuation which is untested in $\E$. The Landau--Ramanujan estimate \cite[(1.2)]{landau} implies $\E(x)\asymp x/\sqrt{1+\log x}$ for all $x\ge1$, so for $1<d\le x$,
+\[
+   \frac{\E(x/d)}{\E(x)}\ll\frac{\sqrt{1+\log d}}d\ll d^{-1/2}.
+\]
+The ratio for the symmetric difference is therefore at most an absolute constant times $\prod_{p\in U}(1-p^{-1/2})^{-1}-1$, which can be made as small as desired.
+\end{proof}
+
+There is an important quantifier issue. For each fixed $n$, if these returns stayed bounded along a sequence of fixed segments tending to infinity, a subsequence would give a genuine return for $\E$. The construction chooses new primes beyond the segment, and supplies no such uniform bound. This is the remaining gap for part (i).
+
+\section{Elementary construction verified in Lean}\label{s:lean}
+The formal proof of part (ii) does not use a prime number theorem in progressions or the transposition theorem. It works with the following simultaneous statement.
+
+\begin{thm}\label{t:lean}
+There are disjoint sets of primes $U_0,U_1$ with $U=U_0\cup U_1$ satisfying $U(x)^r\le x$ eventually for every fixed positive integer $r$. For each $c\in\{0,1\}$ and $n$ there is a common $t\ge1$ with
+\[
+          v_p(a+t)=v_p(a)\qquad(1\le a\le n,\ p\notin U_c).
+\]
+More precisely $a+t$ is $a$ times an integer supported on $U_c$.
+\end{thm}
+
+\begin{proof}
+We detail how the quantitative estimate differs from a zero-density argument. With a target length $k\ge1$ and a previous cutoff $b\ge2$, take $R$ large compared with $b,k$, $y=R^k$, $L=y^{4k}$ and $1\le i\le L$. Set
+\[
+ t=(y!)^2 i,\qquad m_a=1+i\,y!\frac{y!}{a},\qquad
+ S_i=\bigcup_{a=1}^k\{p:p\mid m_a\}.
+\]
+All these primes exceed $y$. For fixed $p,a$ the divisibility condition on $i$ occupies at most one class modulo $p$ and so holds for at most $1+L/p$ choices. Summing over $p\le L$ and using the harmonic sum gives some $i$ with
+\[
+            |S_i\cap[1,L]|\le 2k(1+\log L).
+\]
+Choose $R$ so the right side plus $b$ is at most $R$. On the other hand each $m_a\le y^{2y+4k+1}$, so $|S_i|\le k(2y+4k+1)\le y^3$ for $y\ge\max(k,7)$. Require $R\ge b$. For $b^k\le x<y$ the new set contributes nothing, for $y\le x\le L$ use the first bound, and for $x>L$ use $b+y^3\le y^4$. Thus
+\[
+              (b+|S_i\cap[1,x]|)^k\le x \qquad(x\ge b^k).
+\]
+
+Make rows indexed by $j\ge0$, with $k=j+1$, starting at $b_0=2$. The new row is this $S_i$ at $b=b_j$, and $b_{j+1}=b_j+1+\max(S_i\cup\{0\})$. Assign the row to $U_c$ with $c=j\bmod2$. In $[b_j^{j+1},b_{j+1}^{j+2})$ the earlier primes number at most $b_j$ and later rows contribute nothing. Thus $U(x)^{j+1}\le x$ there. Taking row $2n+c$ supplies the required return for each $c$.
+\end{proof}
+
+Recolour any given prime set $P$ to $(P\setminus U)\cup U_0$. For it and its complement the corresponding multiplicative sets now have the translation property. Starting with alternating primes and using $U(x)^4\le x$ eventually shows both counts are $\gg x/\log x$ by Chebyshev's bound. The same argument applies to any membership test depending only on valuations outside one side. In particular one may drop the inert-prime conditions above any cutoff $B$ on the primes of $U$. This defines a superset of $\E$ agreeing through $B$ and having the translation property. For that last statement use successively later rows, so no tested prime at most $B$ is altered.
+
+\paragraph{Formal scope.}
+The Lean 4 project proves Theorems~\ref{t:pell} and \ref{t:lean}, Lemma~\ref{l:small}, the partition statement in \cite{fc}, the two-colour strengthening with Chebyshev lower bounds and the stated relaxation. Its entry points include \code{nine\_multiples}, \code{even\_powers}, \code{U\_sparse}, \code{valuation\_return}, \code{erdos\_675.both} and \code{relaxed\_returns} in namespace \code{Erdos675}. The Fourier bound, sparse involution, bounded discrepancy and relative approximation are proved in this paper outside Lean.
+
+\paragraph{Provenance.}
+OpenAI Codex (GPT-6) assisted in developing these arguments, drafting the text, writing the code and checking the proofs. This is a research draft for independent review.
+
+
+\begin{thebibliography}{10}\small
+\bibitem{erdos} P.~Erd\H os, Some unconventional problems in number theory, \emph{Mathematics Magazine} \textbf{52} (1979), 67--70, \S5.
+\bibitem{fc} T.~F.~Bloom, \href{https://www.erdosproblems.com/675}{Erd\H os Problem 675}. Google DeepMind, \href{https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjectures/ErdosProblems/675.lean}{Formal Conjectures, Problem 675}, revision \code{e67fd72}.
+\bibitem{liu} Y.~L.~Liu, \href{https://leon2k2k2k.github.io/assets/pdf/erdos/erdos675a.pdf}{Erd\H os Problem 675, subquestion (a). A super-polynomial lower bound on local periods of the sums-of-two-squares set}, May 2026.
+\bibitem{gupta} M.~Gupta, \href{https://github.com/mnn31/erdos-notes/tree/6121af6f490d65db87401368c818f36498e15a15/results}{Erd\H os problem notes}, November 2026, revision \code{6121af6}, in particular
+\href{https://github.com/mnn31/erdos-notes/blob/6121af6f490d65db87401368c818f36498e15a15/results/0675-2/WRITEUP.md}{0675-2} (conic bound),
+\href{https://github.com/mnn31/erdos-notes/blob/6121af6f490d65db87401368c818f36498e15a15/results/0675-3/WRITEUP.md}{0675-3} (prime powers) and
+\href{https://github.com/mnn31/erdos-notes/blob/6121af6f490d65db87401368c818f36498e15a15/results/0675-5/WRITEUP.md}{0675-5} (existence and computations).
+\bibitem{price} L.~Price, \href{https://www.erdosproblems.com/forum/thread/675/proof-claims\#proof-claim-155}{proof claim for Problem 675(ii)}, 27 July 2026, as summarized in the \href{https://erdosproblems.ai/wiki/problems/integer_sequences/E0675/claims/2026_07_27_price}{claim record}.
+\bibitem{yu} Y.~Yu, \href{https://doi.org/10.5281/zenodo.24763438}{An independent elementary proof of the translation property in Erd\H os Problem 675(ii)}, 2 December 2026.
+\bibitem{weil} G.~Harcos, \href{https://www.renyi.hu/~gharcos/weil.pdf}{Weil's bound for Kloosterman sums}, Theorem 1.
+\bibitem{kedlaya} K.~S.~Kedlaya, \href{https://kskedlaya.org/ant/chapter-11.html}{Notes on analytic number theory}, Theorem 11.5.
+\bibitem{landau} B.~C.~Berndt and P.~Moree, \href{https://arxiv.org/abs/2409.03428}{Sums of two squares and the tau-function. Ramanujan's trail}, equation (1.2).
+\end{thebibliography}
+\end{document}

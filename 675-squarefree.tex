@@ -1,0 +1,394 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=26mm,outer=26mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern,xcolor,fancyhdr,microtype,hyperref,enumitem}
+\definecolor{ink}{HTML}{172C3C}
+\definecolor{accent}{HTML}{04645D}
+\definecolor{dim}{HTML}{4B6070}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\setlist{itemsep=3pt,topsep=5pt,parsep=0pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dim}ERD\H OS PROBLEM \#\problemid}
+\fancyhead[R]{\small\sffamily\color{dim}\runningtitle}
+\fancyfoot[L]{\small\color{dim}J. Rusakiewicz Serna\enspace$\cdot$\enspace Research draft\enspace$\cdot$\enspace December 2026}
+\fancyfoot[R]{\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\topmatter}[2]{%
+\thispagestyle{fancy}
+\begin{flushleft}
+{\sffamily\bfseries\Large\color{ink}#1\par}
+\vspace{8pt}
+{\sffamily\color{accent}Juan Rusakiewicz Serna\quad\textnormal{\small with AI assistance, as described below}\par}
+\end{flushleft}
+\vspace{3pt}
+\noindent\textbf{Abstract.} #2\par\medskip}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\providecommand{\abs}[1]{\lvert#1\rvert}
+\providecommand{\set}[1]{\{#1\}}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=9000\clubpenalty=9000
+\raggedbottom
+\newcommand{\problemid}{675}
+\newcommand{\runningtitle}{RETURNS OF POWER-FREE BLOCKS}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\fr}{\mathrm{fr}}
+\newcommand{\pr}{\mathrm{pr}}
+\newcommand{\cD}{\mathcal D}
+\hypersetup{pdftitle={Power-free blocks with a prescribed prime position},pdfauthor={Juan Rusakiewicz Serna}}
+\begin{document}
+\topmatter{Power-free blocks with a prescribed prime position}
+{A squarefree indicator block of length $N$ beginning at $1$ recurs with its first entry prime at a shift $t$ satisfying $\log t\ll\sqrt N$. The proof uses Gallagher's prime number theorem and allows a possible exceptional zero. We give a version for $k$-free blocks with prescribed deletions. For a typical block the logarithm of its first occurrence has order $N^{1/k}$, even if one requires a prime somewhere in the copy. Without the prime constraint a separate squared projection gives $\log t\le (8\sqrt{3}/\pi+o(1))\sqrt N$ for the initial squarefree block. The matching lower bound for that particular block remains open.}
+
+\section{Results and scope}
+Fix an integer $k\ge2$ and let $A_k$ consist of the positive integers divisible by no $p^k$ with $p$ prime. Write
+\[
+  W_N(H)=\{1\le a\le N:H+a\in A_k\},\qquad x=N^{1/k},\qquad c_k=\zeta(k)^{-1}
+\]
+for integer $H\ge0$. Put $T_k(N)=\min\{t\ge1:W_N(t)=W_N(0)\}$ and use $T_{k,\pr}$ for the same minimum with $t+1$ prime. An empty minimum is infinity. All logarithms are natural. Constants may depend on $k$.
+
+\begin{thm}\label{t:main}
+For every fixed $k\ge2$ we have $\log T_{k,\pr}(N)\ll_k x$ as $N\to\infty$. In particular the first position of a copy of the initial squarefree block can be prime with $\log t\ll\sqrt N$.
+\end{thm}
+
+\begin{thm}\label{t:kernel}
+For ordinary returns,
+\[
+ \limsup_{N\to\infty}\frac{\log T_k(N)}{N^{1/k}}\ \le\
+ \begin{cases}
+ 8\sqrt{3}/\pi & k=2,\\[2pt]
+ k+2kc_k/(k-1) & k\ge3 .
+ \end{cases}
+\]
+The constant for squares is approximately $4.41063$.
+\end{thm}
+
+The prime result extends to masks prescribed at small primes, with up to $O(x/\log x)$ individual deletions (Theorem~\ref{t:mask}). It gives two-sided bounds on a related question for a typical starting point. For a word $W\subseteq[1,N]$ let $F(W)$ be the least $t\ge1$ with $W_N(t)=W$ and $F_*(W)$ the least such $t$ for which $t+h$ is prime for some $1\le h\le N$.
+
+\begin{thm}\label{t:typical}
+For any fixed $\eps>0$, the set of starts $H\ge0$ for which
+\[
+ (c_k-\eps)x\le \log F(W_N(H))\le\log F_*(W_N(H))\le C_k x
+\]
+has natural density tending to one as $N\to\infty$, for some $C_k>0$.
+\end{thm}
+
+Here the density in $H$ is taken first, for each fixed $N$. The lower bound concerns first occurrences measured from the origin. It says nothing about a waiting time measured from the sampled $H$, or about $H=0$.
+
+\paragraph{Context.}
+Part (iii) of Erd\H os's problem \cite{erdos,fc} asks for growth information on $T_2$. Ho \cite{ho} established $\log T_2(N)>N^c$ eventually for every $c<25/72$. The rewritten note \cite{horev} also gives an upper bound $O(N/\log N)$. Cheng \cite[Theorem 1.3 and Proposition 4.1]{cheng} obtains $\log T_2\ll\sqrt N$ unconditionally and the same bound on $\log T_{2,\pr}$ under Dirichlet GRH, with $102+o(1)$ as the admissible coefficient in the proof for each. Cheng also obtains the lower exponent $1/2-o(1)$ assuming integer $abc$. We build on his decomposition into a fixed progression and two ranges of forbidden prime powers. The prime argument here does not invoke GRH. Its inputs predate recent work on the Riemann hypothesis. The elementary counting argument of Section~\ref{s:kernel} sharpens the constant in the unrestricted upper bound. These are partial results for Problem 675. In particular we do not prove an asymptotic for $T_2$.
+
+\section{A sieve with a prime at a chosen position}
+For each prime $p\le x$ fix a residue $s_p\bmod p^k$ arbitrarily. Define
+\[
+ B_0=\{1\le a\le N:s_p+a\not\equiv0\bmod p^k\text{ for every }p\le x\}.
+\]
+\begin{thm}\label{t:mask}
+Fix $K>0$. Suppose $1\le h\le N$ satisfies $p\nmid s_p+h$ for every $p\le x$. Let $B\subseteq B_0$ contain $h$ and satisfy $|B_0\setminus B|\le Kx/\log x$. For all sufficiently large $N$ there exists an integer $t\ge1$ such that
+\[
+ \log t\ll_{k,K} x,\quad t\equiv s_p\bmod p^k\ (p\le x),\quad
+ W_N(t)=B,\quad t+h\ \text{is prime}.
+\]
+The constants are uniform in the residues, the position and the deleted set.
+\end{thm}
+Theorem~\ref{t:main} follows by taking $s_p=0$, $h=1$ and $B=B_0$, since every prime power $p^k$ dividing a number at most $N$ has $p\le x$.
+
+\subsection{Forcing the zeros}
+For each $a\in B_0\setminus B$, choose a different prime $q_a\in(x,(K+3)x]$ with $q_a\nmid h-a$. There are enough by the prime number theorem, since at most $k$ primes above $x$ divide a fixed nonzero difference of size at most $N$. Set
+\[
+ P=\prod_{p\le x}p^k\prod_{a\in B_0\setminus B}q_a^k,\qquad
+ \ell=t+h.
+\]
+Prescribe $\ell\equiv s_p+h\bmod p^k$ for all $p\le x$ and $\ell\equiv h-a\bmod q_a^k$ for each deletion. Together these give one unit class $b\bmod P$, with $P\le\exp(C_0x)$ for a fixed $C_0=C_0(k,K)>1$. Each $q_a^k>N$ so the extra constraint removes only its intended position. For $\ell>N$ in this class, the remaining task is to avoid
+\begin{equation}\label{eq:mask}
+ \ell\equiv h-a\pmod{p^k}\quad(a\in B,\ p\nmid h-a),\qquad
+ p>x,\quad p\nmid P.
+\end{equation}
+This equivalence is for primes $\ell$ with $\ell\ne p$ for the primes under test. For a possible obstruction $p=\ell$ we have $0<\ell+a-h<2\ell<\ell^k$ for $\ell>N$ large.
+
+\subsection{The analytic input}
+We give details about the possible exceptional zero as it affects the choice of error norm. Take $Q$ large and $X=Q^H$ for a sufficiently large \emph{fixed} $H$. For primitive Dirichlet characters of conductor $d<Q$, including the trivial character $\chi_0$ of conductor one, put
+\[
+ L(\chi)=X^{-1}\sum_{X\le\ell<2X,\ \ell\ {\rm prime}}\chi(\ell)\log\ell .
+\]
+Gallagher's prime number theorem in the form of Motohashi \cite[Theorem 17, p.~154]{moto} gives
+\begin{equation}\label{eq:gall}
+ \sum_{d<Q}\ \sum_{\chi\bmod d}^{*}
+ \left|L(\chi)-\one_{\chi=\chi_0}+D\one_{\chi=\chi_*}\right|
+ \le \Delta/32 .
+\end{equation}
+If there is no exceptional character take $D=0$, $\Delta=1$ and omit its indicator. Otherwise there is one primitive real character $\chi_*$ of conductor $d_*<Q$, with real zero $\beta$, and
+\[
+   \Delta=(1-\beta)\log Q\le1,\qquad
+   D=\frac{(2X)^\beta-X^\beta}{\beta X}=\int_1^2(Xu)^{\beta-1}\,du.
+\]
+In particular $0\le D\le e^{-H\Delta}$ and $1-D\ge\Delta/2$ for $H\ge1$.
+
+For clarity, the inputs of Theorem 17 are $2X$ and interval length $X$. Its conditions $Q^{a_0}<2X/Q<X$ and $\log(2X)\le(\log Q)^2$ hold for $H>a_0+1$ and large $Q$. Its normalized error is at most $a_1\Delta e^{-a_2H}$ for the von Mangoldt sum. The standard effective bound
+\begin{equation}\label{eq:beta}
+  1-\beta\gg d_*^{-1/2}(\log(2d_*))^{-2}
+\end{equation}
+follows from the class number formula and the bound on $L'$ near one \cite[Lemma 164]{silberman}. Thus deleting higher prime powers costs $O(Q^2 X^{-1/2}\log^2 X)=o(\Delta)$ in total for $H$ large. Choosing $H$ once and then taking $Q$ large gives \eqref{eq:gall}.
+
+
+\subsection{Equalizing the lifts}
+Let $Y=\exp((2C_0+4)x)$. In the range $x<p\le N$, $p\nmid P$, enlarge the forbidden sets in \eqref{eq:mask}. Above each unit class modulo $p$ forbid exactly
+\[
+  m_p=\left\lceil(1-2^{-k})N/p+2\right\rceil
+\]
+of its $p^{k-1}$ lifts modulo $p^k$. This is possible for all large $N$. Indeed the corresponding positions $a$ run over a progression of at most $N/p+1$ terms. Its step $p$ is odd, so every $2^k$ consecutive terms include one in the class $-s_2\bmod 2^k$. Such a position cannot be in $B$. This leaves at most $m_p$ forbidden lifts. Also
+\[
+ \lambda_p=m_p/p^{k-1}\le (1-2^{-k})N/p^k+3/p^{k-1}
+       \le 1-2^{-k-1}.
+\]
+The enlargement makes the number of admissible lifts independent of the unit class below them.
+
+Here and below take uniform measure on
+\[
+ \mathcal U=(\Z/M\Z)^\times,\qquad
+ M=P\prod_{\substack{x<p\le Y\\p\nmid P}}p^k .
+\]
+This very large modulus is only a probability space. No estimate for primes in an individual class of modulus $M$ will be required. Write $b_0$ for the indicator of the prescribed class $b$ modulo $P$. Let $Z$ count the enlarged failures for $x<p\le N$ and $W$ the original failures for $N<p\le Y$, always omitting divisors of $P$. Then $b_0,Z,W$ are independent and the different prime coordinates are independent. Standard partial summation using the prime number theorem gives
+\begin{align}
+ \mu&=\EE Z=\sum\lambda_p\ll_k x/\log x,\qquad
+ V=\PP(Z=0)=\prod(1-\lambda_p)\ge \exp(-2^{k+1}\mu), \label{eq:V}\\
+ \EE W &\le N\sum_{p>N}1/\varphi(p^k)\ll_k N^{2-k}/\log N=o(1). \nonumber
+\end{align}
+For the $3/p^{k-1}$ error in the first estimate even $O(\log N)$ suffices.
+
+\subsection{A minorant with small absolute mean}
+Let $r$ be the least even integer at least $C_1 x/\log x$, where $C_1$ is a sufficiently large constant depending only on $k$. Define
+\[
+ U=\sum_{j=0}^r(-1)^j\binom Zj,\qquad L=U-\binom Z{r+1},
+ \qquad f=b_0(L-UW),\qquad g=b_0\one_{Z=0}.
+\]
+Bonferroni's inequalities give $L\le\one_{Z=0}\le U$. They follow also by evaluating the partial sum at $Z>0$ as $\binom{Z-1}{r}$. Hence
+\begin{equation}\label{eq:minor}
+ f\le b_0\one_{Z=W=0},\qquad
+ 0\le g-f\le b_0\left(\binom Z{r+1}+UW\right).
+\end{equation}
+For $Z=0$ the two truncations are both one, and for $Z>0$ the lower one is nonpositive. By independence and \eqref{eq:V},
+\[
+ \EE\binom Z{r+1}\le\frac{\mu^{r+1}}{(r+1)!}
+ \le\left(\frac{e\mu}{r+1}\right)^{r+1}=o(V)
+\]
+upon increasing $C_1$. Thus $\EE U=(1+o(1))V$. With $v=\EE g=V/\varphi(P)$, we obtain
+\begin{equation}\label{eq:gap}
+ \EE(g-f)=o(v),\qquad \EE f=(1+o(1))v,\qquad \EE|f|\le(1+o(1))v.
+\end{equation}
+The last estimate follows from $|f|\le g+(g-f)$. Bounding the absolute values of the summands in $L$ one at a time would lose this estimate.
+
+\subsection{Small conductors and the exceptional component}
+Expand $f$ in the characters $\xi$ of $\mathcal U$ with $\widehat f(\xi)=\EE(f\overline\xi)$. In this expansion every nonzero coefficient has conductor at most
+\[
+                    P N^{k(r+1)} Y^k .
+\]
+Indeed $\binom Zj$ is a sum of products of $j$ different forbidden indicators. Each summand of $f$ depends only on the indicated coordinates, those of $P$, and at most one extra prime power above $N$. Its Fourier coefficient at a character nontrivial on a missing coordinate is zero by averaging. Take $Q=\exp(C_2x)$ with $C_2$ fixed sufficiently large so this bound is strictly below $Q$ and $Y<Q$. Distinct characters modulo $M$ induce distinct primitive characters. Each is evaluated on primes in $[X,2X)$ just as its primitive character is, since all prime factors of $M$ are below $X=Q^H$.
+
+If the exceptional character exists and $d_*\mid P$, it takes the constant value $\chi_*(b)\in\{-1,1\}$ on the support of $f$. If $d_*\nmid P$, then
+\begin{equation}\label{eq:zero}
+                       \widehat g(\chi_*)=0
+\end{equation}
+with the convention that a coefficient is zero if the primitive character does not induce a character of $\mathcal U$. To see this in the remaining case $d_*\mid M$, use a nontrivial local component away from $P$. Its prime $p>x$ is odd. A real character is trivial on the kernel of reduction modulo $p$ because that kernel has odd order $p^{k-1}$. On an unsieved coordinate, the character sums to zero. On a sieved coordinate every unit class modulo $p$ has the same number of surviving lifts, so it still sums to zero. This proves \eqref{eq:zero}, whence $|\widehat f(\chi_*)|\le\EE(g-f)=o(v)$.
+
+\subsection{Counting primes and removing the final tail}
+By Fourier inversion, \eqref{eq:gall} and \eqref{eq:gap},
+\begin{equation}\label{eq:transfer}
+ \frac1X\sum_{X\le\ell<2X,\ \ell\ {\rm prime}} f(\ell)\log\ell
+   = \EE f-D\widehat f(\chi_*)+R,\qquad
+       |R|\le \frac{\Delta}{32}\EE|f|.
+\end{equation}
+To verify the error, group all terms with the same primitive character first. Each coefficient of the entire function is bounded by $\EE|f|$ and the sum of absolute errors over those distinct characters is at most $\Delta/32$.
+
+If $d_*\mid P$, the main expression equals $(1-D\chi_*(b))\EE f\ge\Delta\EE f/2$. This identity retains the small factor even on the truncation error in $\EE f$. By \eqref{eq:beta} and $P\le\exp(C_0x)$, in this case $\Delta\ge\exp(-C_0x)$ for large $x$. If there is no exceptional character or it does not come from $P$, the main expression is $(1+o(1))v$. In every case the left side in \eqref{eq:transfer} is at least
+\begin{equation}\label{eq:profit}
+                       \tfrac14 v \exp(-C_0x).
+\end{equation}
+
+The remaining failures have $p>Y$ and $p^k\le 3X$. For each $a\in B$, the congruence $\ell\equiv h-a\bmod p^k$ and the prescribed class modulo $P$ determine one integer class modulo $Pp^k$. Since $f\le1$, deleting these failures costs in normalized log weight at most
+\begin{equation}\label{eq:tail}
+ \ll_k N\log(2X)\left(\frac{Y^{1-k}}{P}+ X^{1/k-1}\right)
+   =o\!\left(v e^{-C_0x}\right).
+\end{equation}
+Here $V=e^{-o(x)}$, $v\ge V/P$ and we may choose $H$ large in terms of the fixed parameters. The preceding choice of $Y$ suffices for the first term. Positivity and \eqref{eq:minor} leave a prime with all desired conditions. Since $\log(2X)=O_{k,K}(x)$ this proves Theorem~\ref{t:mask}.\hfill$\square$
+
+
+\section{Typical blocks}
+We prove Theorem~\ref{t:typical}. For fixed $N$, natural density in $H$ can be computed by choosing the residues of $H$ modulo the different $p^k$ independently and uniformly. For any finite cutoff this is the Chinese remainder theorem. The upper density of starts at which a prime above a cutoff $L$ matters is at most $N\sum_{p>L}p^{-k}$. Indeed for $H<U$ the error from integer rounding is at most $N(U+N)^{1/k}/U$ after normalization. This proves the probability interpretation, including for any event determined by the word and the small residues.
+
+Fix the residues at $p\le x$ temporarily, and write $B_0$ as above. Uniformly in those residues,
+\[
+                 |B_0|=(c_k+o(1))N.
+\]
+To see this, impose first only primes up to a fixed $L$ by periodicity. The loss from the other primes up to $x$ is at most $N\sum_{p>L}p^{-k}+\pi(x)$. Let $N$ and then $L$ tend to infinity.
+
+A prime $p>x$ can erase at most one position. Write $J=|B_0\setminus W_N(H)|$ and
+\[
+ R_x=\sum_{p>x}p^{-k}\sim\frac{x^{1-k}}{(k-1)\log x}.
+\]
+Each position in $B_0$ has conditional erasure probability $1-\prod_{p>x}(1-p^{-k})\sim R_x$. Two distinct positions have nonpositive covariance of their erasure indicators. Indeed their survival indicators have the same covariance and $\prod_{p>x}(1-2p^{-k})\le\prod_{p>x}(1-p^{-k})^2$. Thus $\operatorname{Var}J\le\EE J$, conditionally, and with probability tending to one
+\begin{equation}\label{eq:J}
+                  J=(c_k+o(1))\frac{x}{(k-1)\log x}.
+\end{equation}
+
+\paragraph{Lower bound.}
+For a fixed target word to occur with at least $m$ erasures, it must prescribe at least $m$ missing members of this particular $B_0$. Choose $m$ of them if possible. Otherwise the event is empty. They require distinct erasing primes. A union bound over injections into the primes above $x$ gives conditional probability at most $R_x^m$. Take $0<\eps<c_k$ and
+\[
+ m=\left\lfloor(c_k-\eps/2)\frac{x}{(k-1)\log x}\right\rfloor.
+\]
+Since $\log R_x=-(k-1+o(1))\log x$, even the union over all words starting at $1\le t\le e^{(c_k-\eps)x}$ has probability $o(1)$ on $J\ge m$. The complementary case has probability $o(1)$ by \eqref{eq:J}. This proves the lower estimate. Larger $\eps$ are immediate.
+
+\paragraph{A position that can be prime.}
+It remains to show that with probability tending to one there is an $h$ avoiding divisibility by every $p\le x$ and surviving all erasures. Before the large primes act, let $U$ count the positions with $\gcd(H+h,\prod_{p\le x}p)=1$. Set $\delta=\prod_{p\le x}(1-1/p)$. We have $\EE U=N\delta$, and $\delta\ge1/\lfloor x\rfloor$ by taking the product over all integers from $2$ to $\lfloor x\rfloor$. For two positions at distance $d>0$ the joint probability is
+\[
+ A(d)=\prod_{p\le x}\left(1-\frac2p+\frac{\one_{p\mid d}}p\right)
+     =\sum_{e\mid d} b_e,
+\]
+where the $b_e$ are nonnegative, vanish off divisors of $\prod_{p\le x}p$, and satisfy $\sum_e b_e/e=\delta^2$ by multiplication. As
+$\sum_{1\le j<N/e}(N-je)\le N^2/(2e)$ by comparison with the integral, it follows that
+\[
+ \EE U^2=N\delta+2\sum_{1\le d<N}(N-d)A(d)
+ \le N\delta+N^2\delta^2.
+\]
+Hence $U>N\delta/2$ with probability tending to one. This exceeds $J$ on the event in \eqref{eq:J} for all large $N$. Choose a surviving position $h$ and apply Theorem~\ref{t:mask} with $s_p=H\bmod p^k$ and $B=W_N(H)$. This proves the upper estimate.\hfill$\square$
+
+
+\section{An explicit constant for ordinary returns}\label{s:kernel}
+We now prove Theorem~\ref{t:kernel}. The argument in this section is independent of the prime sieve. The main saving is to truncate a product by the logarithm of its period and square the resulting polynomial. Only the boundary of the truncation contributes to the cost of a failed test.
+
+\subsection{An identity on a finite product space}
+Let $(I_p)_{p\in\mathcal P}$ be independent zero-one variables, $\PP(I_p=1)=\rho_p<1$. Put
+\[
+ z_p=\frac{\rho_p}{1-\rho_p},\qquad \psi_p=\frac{\rho_p-I_p}{1-\rho_p},
+ \qquad z_S=\prod_{p\in S} z_p,\quad \psi_S=\prod_{p\in S}\psi_p .
+\]
+Thus $\psi_p=-1$ on a hit and $z_p$ otherwise. We have $\EE\psi_p=0$ and $\EE\psi_p^2=z_p$. For a family $\cD$ of subsets of $\mathcal P$ closed under taking subsets, define
+\[
+  F=\sum_{S\in\cD}\psi_S,\quad W=\sum_{S\in\cD}z_S,\quad
+  \partial_p\cD=\{S\in\cD:p\notin S,\ S\cup\{p\}\notin\cD\}.
+\]
+\begin{lem}\label{l:cost}
+We have the exact identities
+\[
+  \EE F^2=W,\qquad
+  \EE I_p F^2=\rho_p\sum_{S\in\partial_p\cD}z_S .
+\]
+\end{lem}
+\begin{proof}
+Distinct $\psi_S$ are orthogonal, proving the first equality. At $I_p=1$, each term indexed by a set containing $p$ cancels the term obtained by removing $p$. Their sum is $(1+\psi_p)\psi_{S\setminus\{p\}}=0$. The remaining terms are precisely those on $\partial_p\cD$, and use other coordinates only. Orthogonality on those coordinates proves the second equality, also immediate if $\rho_p=0$.
+\end{proof}
+
+\subsection{Choice of cutoff}
+Fix $a\ge1$. In this section set $y=ax$, $P=\prod_{p\le y}p^k$ and $B=W_N(0)$. We look for $t=Pm$ with $1\le m\le M=\lfloor\exp(bx)\rfloor$. For $p>y$ define $I_p(m)$ to be the indicator that $p^k\mid Pm+j$ for some $j\in B$. Its mean on a full period is $\rho_p=|B|/p^k$, as the classes are distinct. All the unwanted positions already stay out. Here $|B|\sim c_k N$ by the elementary count in Section~3 with $H=0$.
+
+For the moment work with uniform, independent residues $m\bmod p^k$ for the middle range $\mathcal P=\{p:y<p\le N\}$. Define the cost $w_p=k\log p$ and
+\[
+ A=A(a,k)=\frac{kc_k}{(k-1)a^{k-1}} .
+\]
+Then
+\begin{equation}\label{eq:cost}
+ \sum_{\mathcal P}\rho_p w_p=(A+o(1))x,\qquad
+ \sum_{\mathcal P}\rho_p\ll_k x/\log x,\qquad \sup_{\mathcal P}\rho_p\le c_k+o(1)<1 .
+\end{equation}
+Indeed partial summation of $\sum_{p\le u}\log p\sim u$ gives
+$\sum_{p>y}(\log p)p^{-k}\sim y^{1-k}/(k-1)$. The contribution above $N$ to the first sum would be $O_k(N^{2-k})$.
+
+Fix $\eps>0$, set $L=(A+\eps)x$ and take
+\[
+            \cD=\{S\subseteq\mathcal P:w(S):=\sum_{p\in S}w_p\le L\}.
+\]
+For a random subset $\mathcal S$ obtained by including each $p$ independently with probability $\rho_p$, its probability at $S$ is $z_S V$, where $V=\prod_{\mathcal P}(1-\rho_p)$. We have
+\begin{equation}\label{eq:concentrate}
+ \PP(w(\mathcal S)>L-k\log N)\le e^{-c x/\log x}
+\end{equation}
+for some $c=c(a,k,\eps)>0$. In fact, for $s=\eta/(k\log N)$ and small fixed $\eta>0$,
+\[
+ \log\EE e^{s w(\mathcal S)}
+ \le\sum_{\mathcal P}\rho_p(e^{s w_p}-1)
+ \le (1+2\eta)s\sum_{\mathcal P}\rho_p w_p .
+\]
+Choose $\eta$ so $(1+2\eta)A<A+\eps/2$ and apply Markov's inequality. This proves \eqref{eq:concentrate}.
+
+Every member of $\partial_p\cD$ has cost above $L-k\log N$. Hence $W=(1-o(1))/V$ and Lemma~\ref{l:cost} yields
+\[
+ \EE\left[F^2\sum_{p\in\mathcal P}I_p\right]
+ \le V^{-1}e^{-cx/\log x}\sum_{\mathcal P}\rho_p=o(W).
+\]
+Choose $Y=\exp(\eta' x)$ for a small fixed $\eta'>0$. The tests for $N<p\le Y$ are independent of $F$ and have total mean $O_k(N^{2-k}/\log N)=o(1)$. Thus on the full product of residues up to $Y$,
+\[
+             \EE\left[F^2\left(1-\sum_{y<p\le Y} I_p\right)\right]=(1-o(1))W.
+\]
+
+\subsection{Returning to the interval}
+For a real function $G$ of integer period $d$, the error of its mean on $1\le m\le M$ from its complete mean is at most $(d/M)\EE|G|$, by counting each residue class. Apply this bound to each term $\psi_S\psi_T$ and $-\psi_S\psi_T I_p$ in the expansion just obtained. Each has a period at most $e^{2L}Y^k$. For the sum of absolute means, we can drop the restrictions on $S,T$ and use
+\[
+ \sum_{S,T\subseteq\mathcal P}\EE|\psi_S\psi_T|
+ = \prod_{p\in\mathcal P}\EE(1+|\psi_p|)^2
+ = \prod_{p\in\mathcal P}(1+4\rho_p+z_p)
+ = e^{o(x)}.
+\]
+Here $\EE|\psi_p|=2\rho_p$ and \eqref{eq:cost} was used in the last step. Including $I_p$ in the middle range multiplies the preceding bound by at most $1+\pi(N)$ after summing. The larger primes contribute only a factor $\sum_{N<p\le Y}\rho_p=o(1)$ times the displayed bound, by independence. Therefore we retain a mean $(1-o(1))W$ on $[1,M]$ if
+\begin{equation}\label{eq:b1}
+                         b>2(A+\eps)+k\eta'.
+\end{equation}
+
+The summand is nonpositive when any tested event occurs. When none occurs it equals $W^2$. Consequently at least $(1-o(1))M/W$ integers remain. Since $1\le W\le 1/V=e^{o(x)}$, their number is $M e^{-o(x)}$. The number of integers with a failure at some $p>Y$ is at most
+\[
+ \ll_k N\left(MY^{1-k}+(PM+N)^{1/k}\right).
+\]
+This is $o(M/W)$ provided
+\begin{equation}\label{eq:b2}
+                        b>ka/(k-1)
+\end{equation}
+since $\log P\sim kax$. This gives at least one valid shift.
+
+As $\eps,\eta'$ may be arbitrarily small, \eqref{eq:b1} and \eqref{eq:b2} show
+\begin{equation}\label{eq:optimum}
+ \limsup\frac{\log T_k(N)}x\le
+ ka+\max\left(\frac{2kc_k}{(k-1)a^{k-1}},\frac{ka}{k-1}\right).
+\end{equation}
+For $k=2$ take $a=\sqrt{2c_2}=2\sqrt3/\pi>1$. For $k\ge3$ take $a=1$, using $c_k>1/2$. This proves Theorem~\ref{t:kernel}.\hfill$\square$
+
+
+\section{Verification guide}
+The companion repository includes a Lean 4 proof of the following finite parts of the argument. Names in the first two paragraphs are in \code{Erdos675.Sieve}.
+
+\paragraph{Signed sieve.}
+\code{signed\_minorant} proves the pointwise inequalities \eqref{eq:minor} with $r$ in the paper equal to twice its integer parameter. \code{balanced\_cancellation} is cancellation on equal fibres after indexing the admissible lifts first in each residue. \code{pairing\_vanishes} and \code{restrict\_modes} discard modes absent from the constituent summands. \code{spectral\_discrepancy} bounds the error after grouping, using absolute values only on the resulting coefficients.
+
+\paragraph{Finite transfer.}
+\code{prime\_sieve} deduces a surviving residue from the stated quantitative inputs. To compare normalizations, put $n=|\mathcal U|$, $u_\xi=\overline\xi$, $v_\xi=\xi/n$, and let $m(a)$ be $n/X$ times the prime log weight in residue $a$. Let $l(a)$ be the same quantity restricted to the final failures. The model is $1-D\chi_*$ on the group if the exception occurs among its characters. Use $D=0$ on the group otherwise. Take $\tau=\Delta/2$ when $d_*\mid P$ and $\tau=1$ in the cancellation or no-exception cases. Then \eqref{eq:gall} gives the required aggregate error at most $\tau/16$, and \eqref{eq:gap}, \eqref{eq:tail} give the two loss bounds for large $N$. The analytic and arithmetic justifications of these inputs are in the paper.
+
+\paragraph{Projection.}
+The namespace \code{Erdos675.Kernel} contains the two parts of Lemma~\ref{l:cost}. See \code{square\_mass} and \code{boundary\_mass} for the identities, and \code{projected\_minorant} for their combination. The odds satisfy $(1-\rho_p)z_p=\rho_p$. The cost cutoff is covered by \code{budget\_closed} and \code{boundary\_window}.
+
+The asymptotic statements themselves are ordinary mathematical proofs. The Lean files do not certify the prime number theorem, the identification of the arithmetic characters, the asymptotic estimates, or Theorem~\ref{t:typical}. A separate standard-library Python program checks the identities on finite examples with exact rational arithmetic.
+
+\paragraph{Provenance.}
+OpenAI Codex (GPT-6) assisted in developing the arguments, writing the text and code, and checking the proofs. This is a research draft for independent review. The references to Cheng below distinguish the starting point of the sieve from the arguments presented here.
+
+\begin{thebibliography}{9}\small
+\bibitem{erdos} P.~Erd\H os, Some unconventional problems in number theory, \emph{Mathematics Magazine} \textbf{52} (1979), 67--70, \S5.
+\bibitem{fc} T.~F.~Bloom, \href{https://www.erdosproblems.com/675}{Erd\H os Problem 675}. See also Google DeepMind, \href{https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjectures/ErdosProblems/675.lean}{Formal Conjectures, Problem 675}, part (iii).
+\bibitem{ho} B.~S.~Ho, \href{https://boonsuan.github.io/erdos675_squarefree_old.pdf}{A squarefree lower bound for Erd\H os Problem 675}, April 2026.
+\bibitem{horev} Claude Opus 5.5, \href{https://boonsuan.github.io/erdos675_squarefree.pdf}{Squarefree translates and Erd\H os Problem 675}, October 2026, revision of Ho's note.
+\bibitem{cheng} L.~Cheng, \href{https://www.alphaxiv.org/abs/2612.squarefree-arithmetic-progressions-returns.pdf}{Squarefree integers in arithmetic progressions and the first return of the squarefree sequence}, 14 December 2026, Theorem 1.3 and \S4.
+\bibitem{moto} Y.~Motohashi, \href{https://www.math.utoledo.edu/~codenth/Spring_13/3200/NT-books/Lectures_on_Sieve_Methods_and_Prime_Number_Theory-Motohashi.pdf\#page=166}{Lectures on Sieve Methods and Prime Number Theory}, Tata Institute of Fundamental Research, Bombay, 1983. See \S6.2, Theorem 17 and the normalization preceding it.
+\bibitem{silberman} L.~Silberman, \href{https://personal.math.ubc.ca/~lior/teaching/1516/539_W16/539_notes.pdf\#page=54}{Math 539, Analytic Number Theory}, UBC lecture notes, Lemma 164.
+\end{thebibliography}
+\end{document}

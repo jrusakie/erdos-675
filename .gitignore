@@ -1,0 +1,8 @@
+.DS_Store
+lean/.lake/
+__pycache__/
+*.pyc
+/experiments/build/
+/experiments/*.sorted
+/experiments/py.out
+/experiments/cpp.out

@@ -1,0 +1,12 @@
+The declarations IsTranslation and HasTranslationProperty in
+Erdos675/Defs.lean, composedOf in Erdos675/Transfer.lean and the statement
+erdos_675.parts.ii in Erdos675.lean are adapted from
+FormalConjectures/ErdosProblems/675.lean at revision e67fd72.
+
+Copyright 2026 The Formal Conjectures Authors.
+Licensed under the Apache License, Version 2.0. See FORMAL-CONJECTURES-LICENSE.
+https://github.com/google-deepmind/formal-conjectures/blob/e67fd72ee1f47cc0f1056536be90f642ba124d55/FormalConjectures/ErdosProblems/675.lean
+
+Changes by Juan Rusakiewicz Serna, with OpenAI Codex (GPT-6), December 2026.
+The adapted declarations use local imports and include proofs. The linked
+project is not a dependency of this Lean development.
