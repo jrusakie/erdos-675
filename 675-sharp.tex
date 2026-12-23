@@ -1,0 +1,158 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=23mm,outer=23mm,top=24mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern,xcolor,fancyhdr,microtype,hyperref,enumitem}
+\definecolor{ink}{HTML}{172C3C}
+\definecolor{accent}{HTML}{04645D}
+\definecolor{dim}{HTML}{4B6070}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\setlist{itemsep=3pt,topsep=5pt,parsep=0pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dim}ERD\H OS PROBLEM \#\problemid}
+\fancyhead[R]{\small\sffamily\color{dim}\runningtitle}
+\fancyfoot[L]{\small\color{dim}J. Rusakiewicz Serna\enspace$\cdot$\enspace Research draft\enspace$\cdot$\enspace December 2026}
+\fancyfoot[R]{\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\topmatter}[2]{%
+\thispagestyle{fancy}
+\begin{flushleft}
+{\sffamily\bfseries\Large\color{ink}#1\par}
+\vspace{8pt}
+{\sffamily\color{accent}Juan Rusakiewicz Serna\quad\textnormal{\small with AI assistance, as described below}\par}
+\end{flushleft}
+\vspace{3pt}
+\noindent\textbf{Abstract.} #2\par\medskip}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\providecommand{\abs}[1]{\lvert#1\rvert}
+\providecommand{\set}[1]{\{#1\}}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=9000\clubpenalty=9000
+\raggedbottom
+\newcommand{\problemid}{675}
+\newcommand{\runningtitle}{SHARP LIMIT FOR PELL IDENTITIES}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Sq}{\Q^{\square}}
+\hypersetup{pdftitle={Nine is sharp for rational Pell identities},pdfauthor={Juan Rusakiewicz Serna}}
+\begin{document}
+\topmatter{Nine is sharp for rational Pell identities}{On the conic $X^2-DY^2=1$, the shifts $AY^2$ can preserve every positive sum of two squares through nine by rational identities. We prove that ten is impossible for all positive rational $A,D$. The proof uses congruences, five elliptic curves and an elementary finite computation in complete 2-descent. This determines the exact limit of one construction for Erd\H os problem 675(i). The translation problem itself remains open.}
+
+\section{Statement}
+
+Write $E$ for the positive integers that are sums of two integral squares. In part (i) of \cite{E}, for every $n$ one seeks a positive integer $t$ with $a\in E$ if and only if $t+a\in E$ for all $1\le a\le n$. For $A,D\in\Q_{>0}$ let $K_D$ be the function field over $\Q$ of $X^2-DY^2=1$. A position $a\in E$ is covered if $a+AY^2$ is a sum of two squares in $K_D$.
+
+\begin{thm}
+The largest $n$ for which some $A,D$ cover every $a\in E\cap[1,n]$ is nine.
+\end{thm}
+
+The example $(A,D)=(36,17)$ gives all six positions through nine, and specialization gives arbitrarily large exact returns \cite{First}. Our previous obstruction \cite{Prev} gave a failure through 101. We retain its criterion but replace the four-position argument with a descent. There is no restriction here on what happens at individual integral points.
+
+Write $A=s r^2$ with $s$ a positive squarefree integer and $r\in\Q^\times$. Put $q=D/A$. By \cite[Theorem~1]{Prev}, coverage at $k$ is equivalent to at least one of
+\[
+ sk\in\Sq,\qquad s(1/k-q)\in\Sq,\qquad kq-1\in\Sq,
+\]
+where $\Sq$ includes zero. Indeed the three original tests are $Ak,A/k-D,Dk/A-1$. The first holds exactly at the positions of class $s$. For the example one uses the first at $1,4,9$, the second at $2$, and the third at $5,8$.
+
+Suppose all of $S=\{1,2,4,5,8,9,10\}$ are covered. Remove the positions of class $s$. Among the remaining positions call $k$ low if $kq<1$, high otherwise. Low positions must pass the second test, high ones the third. At equality both tests hold.
+
+\section{When a high position occurs}
+
+Write $q=u/v$ in lowest terms, $v=h w^2$ with $h$ squarefree. At every high $k$, $v(ku-v)$ is an integral square, so $h\mid ku$ and hence $h\mid k$. With $L,H$ the low and high lists, we require the following integers to be squares:
+\[
+ sh k(v-ku)\quad(k\in L),\qquad h(ku-v)\quad(k\in H).
+\]
+This follows by multiplying the tests by rational squares, using that a rational square in $\mathbb Z$ is an integer square. For example $k^2w^2h^2s(1/k-u/v)=shk(v-ku)$.
+
+For the four indicated classes every split with $H$ nonempty fails. The table gives the modulus $m$ and the number of $h$ to test for each successive size of $L$, starting at zero.
+\[
+\begin{array}{c|l|c|l}
+s&S\text{ after removal}&m&\# h\\\hline
+1&2,5,8,10&8&1,1,2,4\\
+2&1,4,5,9,10&11&1,1,1,1,4\\
+5&1,2,4,8,9,10&8&1,1,1,1,1,4\\
+10&1,2,4,5,8,9&16&1,1,1,1,1,2
+\end{array}
+\]
+For each split take every squarefree divisor $h$ of $\gcd(H)$. For each $v$ modulo $m$ of the form $h w^2$, and each $u$ modulo $m$ with $\gcd(u,v,m)=1$, test the displayed integers for membership in the set of squares modulo $m$. No pair survives. The independent enumeration in \code{experiments/sharp.py} uses at most $16^2$ residue pairs per choice.
+
+For any other $s$, no position was removed. If $q\ge1/4$, all of $4,5,8,9,10$ are high, forcing $h=1$. Modulo 3 the numbers $ku-v$ over these positions cannot all be squares. If $3\nmid u$ they run through all residues, and otherwise $v$ is a nonzero square, giving $-v$. If $q<1/4$, then $1,2$ are low. Any odd prime dividing the squarefree part of $sh$ must divide both $v-u$ and $v-2u$, impossible. But $h\mid 10$ since 10 is high. Thus $s\in\{1,2,5,10\}$, again impossible.
+
+\section{When all remaining positions are low}
+
+Let $C_{a,b}$ be the elliptic curve $y^2=x(x+a)(x+b)$.
+\begin{lem}\label{points}
+For $(a,b)=(30,150),(10,64),(5,15),(10,30)$ there is no rational point with $x>0$. On $C_{5,32}$ there is none with $0<x<4$.
+\end{lem}
+
+We prove the lemma below. For the first four classes choose three low positions $i<j<k$ as follows.
+\[
+\begin{array}{c|c|c|r|r}
+s&(i,j,k)&d&a&b\\\hline
+1&(2,5,8)&20&30&150\\
+2&(1,4,9)&6&10&64\\
+5&(1,2,4)&2&5&15\\
+10&(1,2,4)&2&10&30
+\end{array}
+\]
+Put $x=d^2s(1/k-q)>0$. Here $a=d^2s(1/j-1/k)$ and $b=d^2s(1/i-1/k)$. All three factors on $C_{a,b}$ are rational squares, contradicting Lemma~\ref{points}.
+
+In any other class, $1,2,5,10$ are low, with $0<q<1/10$. Put $x=(4-40q)/(1-q)$, so $0<x<4$. The numbers
+\[
+ \frac{x}{40},\quad\frac{x+5}{45},\quad\frac{x+32}{72}
+\]
+are the ratios of the low tests at $10,5,2$ to the one at $1$. Their product is square and $40\cdot45\cdot72=360^2$. This contradicts the last assertion of the lemma and completes the reduction.
+\section{Certification of the five curves}
+
+\begin{proof}[Proof of Lemma~\ref{points}]
+Use the standard complete 2-descent injection \cite{Descent} of $C_{a,b}(\Q)/2C_{a,b}(\Q)$ into triples of rational square classes. Away from the identity and the points of order two, the coordinates are $x,x+a,x+b$. If the rank were positive, every coset would have a representative outside those four points. We show that these representatives give at most four triples. Since all the 2-torsion is rational, the Mordell--Weil theorem gives $2^{2+\mathrm{rank}}$ cosets, proving rank zero.
+
+Write $x=T/V^2$ in lowest terms with $V>0$. Indeed a prime dividing the denominator of $x$ occurs there to even order, by comparing valuations in the equation of the curve. Write the nonzero integers $T,T+aV^2,T+bV^2$ as signed squarefree parts $d_1,d_2,d_3$ times integer squares. Their product is square and the last is positive. Thus $d_1,d_2$ have the same sign and $d_3$ is the squarefree part of $d_1d_2$. Each prime of a squarefree part divides at least one other factor and is coprime to $V$. Taking differences gives
+\[
+ |d_1|\mid ab,\qquad |d_2|\mid a(b-a),\qquad d_3\mid b(b-a).
+\]
+Enumerate all such triples. Let $R_m$ be the set of squares modulo $m$, including zero. For each modulus keep the triple only if there are residues $T\in d_1R_m$, $Z\in R_m$ such that
+\[
+ \gcd(T,Z,m)=1,\qquad T+aZ\in d_2R_m,\qquad T+bZ\in d_3R_m.
+\]
+These are necessary with $Z=V^2$. The middle columns give cumulative counts and the last three give the group orders over the indicated prime fields.
+\[
+\begin{array}{c|r|rrrr|rrr}
+(a,b)&\text{initial}&8&9&16&25&7&11&13\\ \hline
+(30,150)&128&52&13&6&4&4&8&16\\
+(10,64)&32&13&10&5&4&12&12&16\\
+(5,15)&32&8&4&4&4&4&8&12\\
+(10,30)&64&26&13&6&4&4&16&16\\
+(5,32)&16&6&4&4&4&12&12&12
+\end{array}
+\]
+The three primes are of good reduction throughout. The orders count all affine pairs plus the point at infinity. Prime-to-$p$ torsion injects under reduction at $p$. For each prime divisor of the rational torsion order, take the minimum valuation among the three columns excluding its own prime. This bounds the orders by four in the first four rows and twelve in the last. The first four groups therefore consist entirely of the identity and the three points with $y=0$. In the last group the eight further points at $x=-20,-8,4,40$, with either sign of $y$, exhaust the group. This proves the lemma.
+\end{proof}
+
+\paragraph{Reproducibility.}
+Run \code{python3 -I experiments/sharp.py} from the repository root for both finite enumerations. All tests use exact integers. The module \code{Erdos675.Sharp} checks the reduction of the low cases to the point bounds in Lemma~\ref{points}, taking these bounds as hypotheses. The norm criterion, case selection, modular sieve and elliptic descent are paper arguments with the indicated computations. This is a partial result on a method for part (i).
+
+\paragraph{Provenance.} Juan Rusakiewicz Serna directed the project. OpenAI Codex (GPT-6) developed this sharpening, wrote the paper and code, and tested the arguments. Independent mathematical review is pending.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{E} P.~Erd\H os, \emph{Some unconventional problems in number theory}, Math. Mag. \textbf{52} (1979), 67--70. See also \href{https://www.erdosproblems.com/675}{problem 675}.
+\bibitem{First} J.~Rusakiewicz Serna, \href{https://github.com/jrusakie/erdos-675/blob/1bc3172594bfcfbbab1209069dc686fdc0689538/675.pdf}{Translations of sums of two squares and sparse changes of prime partitions}, Section 2.
+\bibitem{Prev} J.~Rusakiewicz Serna, \href{https://github.com/jrusakie/erdos-675/blob/a10a3217775dc5a0f9f144462756865f7ee01513/675-conic.pdf}{How far can rational identities on Pell conics translate sums of two squares?}, Sections 1--2.
+\bibitem{Descent} A.~Lozano-Robledo, \href{https://alozano.clas.uconn.edu/wp-content/uploads/sites/490/2021/04/MATH-5020-Elliptic-Curves-Lecture-27.pdf}{Elliptic Curves, Lecture 27}, University of Connecticut. See the complete 2-descent theorem and reduction of torsion. The third square class is determined by the first two.
+\end{thebibliography}
+\endgroup
+\end{document}

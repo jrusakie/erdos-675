@@ -10,6 +10,10 @@ A positive shift $t$ is an $n$-return for $A$ if $a$ and $a+t$ have the same mem
 
 ## Papers
 
+### [Nine is sharp for rational Pell identities](675-sharp.pdf) · [LaTeX](675-sharp.tex)
+
+**The longest initial block covered by this method has length nine.** For any positive rational A and D, at least one of the offsets 1, 2, 4, 5, 8, 9 and 10 fails to have a two-square identity for `a + A Y²` on `X² − D Y² = 1`. The construction through nine attains the bound. The proof uses the criterion below, small congruences and complete 2-descent on five elliptic curves. The [finite checks](experiments/sharp.py) reproduce the tables with integer arithmetic. The theorem leaves open returns at individual points and by other constructions.
+
 ### [Translations of sums of two squares and sparse changes of prime partitions](675.pdf) · [LaTeX](675.tex)
 
 * **Sums of two squares.** For every positive integer $M$ the block of length nine has arbitrarily large square returns divisible by $M$. The Pell equation $x^2-17y^2=1$ gives $t=36y^2$ along a suitable subsequence. For general $n$, any return satisfies $\log t\ge (0.2877755073\ldots-o(1))n^{2/3}$ by a radial Fourier weight.
@@ -19,7 +23,7 @@ The [Liu note](https://leon2k2k2k.github.io/assets/pdf/erdos/erdos675a.pdf) and 
 
 ### [How far can rational identities on Pell conics translate sums of two squares?](675-conic.pdf) · [LaTeX](675-conic.tex)
 
-For positive rational A and D, take the shift `A Y²` on the conic `X² − D Y² = 1`. The paper gives a three-part test for a positive sum of two squares to remain a sum of two squares of rational functions after this shift. **Every parameter choice misses at least one such position through 101.** The fraction missed is at least 1/42 − o(1) as the block grows, uniformly in the parameters. This limits the method used for the nine-term returns. Specializing to individual integral points may allow further representations.
+For positive rational A and D, take the shift `A Y²` on the conic `X² − D Y² = 1`. The paper gives a three-part test for a positive sum of two squares to remain a sum of two squares of rational functions after this shift. The earlier bound of 101 is sharpened to 10 in the paper above. The fraction missed is at least 1/42 − o(1) as the block grows, uniformly in the parameters. This limits the method used for the nine-term returns. Specializing to individual integral points may allow further representations.
 
 For even quartics, at most `N^(3/5 + o(1))` offsets up to N admit a rational identity. Both obstructions persist under odd-degree extensions of the relevant function field.
 
@@ -42,6 +46,7 @@ Lean 4 and Mathlib are pinned to **v4.34.1**. The declarations use the namespace
 | [Partition](lean/Erdos675.lean) | The statement of part (ii) in Formal Conjectures, strengthened to both colours. |
 | [Rows](lean/Erdos675/Rows.lean) and [transfer](lean/Erdos675/Transfer.lean) | Quantitative sparsity, disjoint supports, simultaneous valuation preservation. |
 | [Returns](lean/Erdos675/Returns.lean), [obstruction](lean/Erdos675/Obstruction.lean), [relaxation](lean/Erdos675/Relax.lean) | Infinite square returns through nine, inert prime powers, and recurrence with a sparse tail of conditions removed. |
+| [Sharp limit](lean/Erdos675/Sharp.lean) | Reduction of the low cases to five rational point bounds. The descent and the modular sieve are paper proofs with Python checks. |
 | [Conic](lean/Erdos675/Conic.lean) | The cutoff at 101 from the square tests and three explicit pattern hypotheses, and the obstruction for each dilation. The function-field criterion and asymptotic estimates are paper proofs. |
 | [Finite prime sieve](lean/Erdos675/Prime.lean) | An implication from a Fourier expansion, aggregate error, alignment and mass bounds to a surviving point. Includes the potentially small exceptional factor. |
 | [Projection](lean/Erdos675/Moments.lean) | Exact orthogonality and cancellation on the boundary of a family of subsets with a cost cutoff. |
@@ -59,7 +64,7 @@ bash verify.sh
 
 The script executes the [integer and rational checks](experiments/verify.py), builds the library, prints the statements in [Check.lean](lean/Check.lean), restricts the axiom lists to `propext`, `Classical.choice` and `Quot.sound`, and replays the project modules with Lean's checker. To include transitive dependencies in the replay, run `bash verify.sh --fresh`. The additional replay takes longer. The manual [GitHub workflow](.github/workflows/lean.yml) runs the standard checks and a library-wide axiom audit.
 
-Both papers can be rebuilt with `tectonic 675.tex` and `tectonic 675-squarefree.tex`. The PDFs are included for reading.
+Rebuild each paper with Tectonic, for example `tectonic 675-sharp.tex`. The PDFs are included for reading.
 
 ## Provenance
 

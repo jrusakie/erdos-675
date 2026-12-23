@@ -130,3 +130,21 @@ set_option pp.proofs false
 
 #check Erdos675.Conic.dilate
 #print axioms Erdos675.Conic.dilate
+
+#check Erdos675.Sharp.triple
+#print axioms Erdos675.Sharp.triple
+
+#check Erdos675.Sharp.one
+#print axioms Erdos675.Sharp.one
+
+#check Erdos675.Sharp.two
+#print axioms Erdos675.Sharp.two
+
+#check Erdos675.Sharp.five
+#print axioms Erdos675.Sharp.five
+
+#check Erdos675.Sharp.ten
+#print axioms Erdos675.Sharp.ten
+
+#check Erdos675.Sharp.four_offsets
+#print axioms Erdos675.Sharp.four_offsets

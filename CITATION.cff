@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite this research draft by the revision you use."
 title: "Translation properties of arithmetic sets, Erdős problem 675"
-abstract: "Prime starts for power-free blocks, returns for sums of two squares, and simultaneous recurrence for prime partitions. Three research drafts with Lean proofs of selected results."
+abstract: "Prime starts for power-free blocks, returns for sums of two squares, and simultaneous recurrence for prime partitions. Four research drafts with Lean proofs of selected results."
 authors:
   - family-names: Rusakiewicz Serna
     given-names: Juan

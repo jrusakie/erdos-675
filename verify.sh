@@ -5,6 +5,7 @@ export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-1}"
 cd "$(dirname "$0")"
 python3 -I experiments/verify.py
 python3 -I experiments/conic.py
+python3 -I experiments/sharp.py
 cd lean
 lean --version
 lake build Erdos675
@@ -20,6 +21,12 @@ with open(sys.argv[1], encoding="utf-8") as source:
     got = re.findall(r"'(.*?)' depends on axioms: \[(.*?)\]", source_text)
     got += [(name, "") for name in re.findall(r"'(.*?)' does not depend on any axioms", source_text)]
 expected = {
+    "Erdos675.Sharp.triple",
+    "Erdos675.Sharp.one",
+    "Erdos675.Sharp.two",
+    "Erdos675.Sharp.five",
+    "Erdos675.Sharp.ten",
+    "Erdos675.Sharp.four_offsets",
     "Erdos675.Conic.low",
     "Erdos675.Conic.high",
     "Erdos675.Conic.separate",
