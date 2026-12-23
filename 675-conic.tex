@@ -1,0 +1,190 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=23mm,outer=23mm,top=24mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern,xcolor,fancyhdr,microtype,hyperref,enumitem}
+\definecolor{ink}{HTML}{172C3C}
+\definecolor{accent}{HTML}{04645D}
+\definecolor{dim}{HTML}{4B6070}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\setlist{itemsep=3pt,topsep=5pt,parsep=0pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dim}ERD\H OS PROBLEM \#\problemid}
+\fancyhead[R]{\small\sffamily\color{dim}\runningtitle}
+\fancyfoot[L]{\small\color{dim}J. Rusakiewicz Serna\enspace$\cdot$\enspace Research draft\enspace$\cdot$\enspace December 2026}
+\fancyfoot[R]{\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\topmatter}[2]{%
+\thispagestyle{fancy}
+\begin{flushleft}
+{\sffamily\bfseries\Large\color{ink}#1\par}
+\vspace{8pt}
+{\sffamily\color{accent}Juan Rusakiewicz Serna\quad\textnormal{\small with AI assistance, as described below}\par}
+\end{flushleft}
+\vspace{3pt}
+\noindent\textbf{Abstract.} #2\par\medskip}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\providecommand{\abs}[1]{\lvert#1\rvert}
+\providecommand{\set}[1]{\{#1\}}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=9000\clubpenalty=9000
+\raggedbottom
+\newcommand{\problemid}{675}
+\newcommand{\runningtitle}{RATIONAL IDENTITIES ON PELL CONICS}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Sq}{\Q^{\square}}
+\hypersetup{pdftitle={How far can rational identities on Pell conics translate sums of two squares?},pdfauthor={Juan Rusakiewicz Serna}}
+\begin{document}
+\topmatter{How far can rational identities on Pell conics\\[2pt] translate sums of two squares?}{On $X^2-DY^2=1$ consider the shifts $AY^2$ with positive rational $A,D$. We characterize the positive sums of two squares $a$ for which $a+AY^2$ is a sum of two squares in the rational function field of this conic. For each choice of parameters at least one such $a\le101$ fails, and asymptotically at least a fraction $1/42-o(1)$ fail, uniformly in the parameters. For even quartic shifts we bound the number of rational identities by $N^{3/5+o(1)}$ positions through $N$. Both obstructions persist under odd-degree extensions.}
+
+\section{The construction and its limits}
+
+Write $\E=\{u^2+v^2:u,v\in\mathbb Z\}\cap\mathbb Z_{>0}$ and $E(N)=|\E\cap[1,N]|$.
+Part (i) of Erd\H os problem 675 asks whether for each $N$ some positive integer $t$ satisfies
+\[
+           a\in\E \iff a+t\in\E\qquad (1\le a\le N).
+\]
+Gupta \cite{Gupta} gives polynomial shifts through seven and an obstruction for linear representations with shift $Dm^2$. A construction through nine in \cite{First} uses $t=36Y^2$ along a subsequence of the integral points of $X^2-17Y^2=1$. Each required positive position has an identity valid on the whole conic. Can changing both constants and allowing rational functions extend this method to arbitrary lengths?
+
+Fix $A,D\in\Q_{>0}$ and let $K_D$ be the function field over $\Q$ of $X^2-DY^2=1$. Say that $a\in\E$ is represented if $a+AY^2=U^2+V^2$ for some $U,V\in K_D$. Put $\Sq=\{w^2:w\in\Q\}$, including zero.
+
+\begin{thm}\label{crit}
+A position $a\in\E$ is represented exactly when at least one of
+\[
+          Aa,\qquad Da/A-1,\qquad A/a-D
+\]
+belongs to $\Sq$. Whenever a representation exists one can take both functions affine linear.
+\end{thm}
+
+\begin{thm}\label{bound}
+For all $A,D\in\Q_{>0}$ at least one $a\in\E\cap[1,101]$ is not represented. Moreover the number of unrepresented $a\in\E\cap[1,N]$ is at least
+\[
+           (1/42-o(1)) E(N)
+\]
+with a uniform error even if $A,D$ vary with $N$.
+\end{thm}
+
+For $A=36,D=17$ the first test works at $1,4,9$, the third at $2$, and the second at $5,8$. The position $10$ already fails for these parameters. Theorem~\ref{bound} makes no claim that 101 is optimal. It does not exclude long returns obtained by special values of $Y$.
+
+\section{A test in the function field}
+
+\begin{proof}[Proof of Theorem~\ref{crit}]
+A product of sums of two squares is a sum of two squares, and this holds for quotients with nonzero denominator as well. If $Aa$ is square, use $a(1+(A/a)Y^2)$. If $Da/A-1$ is square, use
+\[
+       a+AY^2=(A/D)(X^2+Da/A-1).
+\]
+Here $A/D=a/(1+(Da/A-1))$ is a sum of two rational squares. If $A/a-D$ is square, use $a(X^2+(A/a-D)Y^2)$. These give the asserted affine representations.
+
+Conversely, we may suppose $Da\ne A$. At a geometric point with $Y^2=-a/A$ we have $X^2=1-Da/A\ne0$. The conic is smooth there, and $Y-Y_0$ is a local parameter at either choice of $X$ above $Y_0$. Thus $a+AY^2$ has a simple zero there. The residue field at the corresponding closed point is
+\[
+              L=\Q\big(\sqrt{-a/A},\sqrt{1-Da/A}\big).
+\]
+If $-1$ is not square in $L$, the order of $U^2+V^2$ there is always even. Indeed, divide $U,V$ by the same power of a uniformizer, the lesser of their orders. The residues are not both zero and their squares cannot cancel. This argument also allows poles, and the case of one identically zero function is immediate.
+
+Consequently $-1$ becomes square in $L$. In a quadratic extension by $\sqrt b$, a nonzero base field element becomes square only if it or its quotient by $b$ was already square, by expanding $(u+v\sqrt b)^2$. Apply this twice, omitting trivial extensions. The square class of $-1$ must therefore be that of $-a/A$, of $1-Da/A$, or of their product. These three options are precisely the tests stated, using
+\[
+             (a/A)(1-Da/A)=(a/A)^2(A/a-D).
+\]
+\end{proof}
+
+\section{Five finite tests}
+
+We use Proposition 5 of Gonz\'alez-Jim\'enez and Xarles \cite{GX}. For $j=3,4,5$ and rational $s,d$ with $d>0$, the four numbers
+\begin{equation}\label{four}
+                 s,\quad s+d,\quad s+jd,\quad s+(j+1)d
+\end{equation}
+cannot all be rational squares. This is the four-position assertion for $\{0,1,j,j+1\}$. To pass to integral progressions multiply by a common square denominator, then divide out the largest square dividing both the first term and the difference. Equivalently, the four squares would give a nontrivial rational point on the intersection of quadrics in \cite{GX}.
+
+\begin{proof}[Proof of the finite assertion of Theorem~\ref{bound}]
+Let $c$ be the unique squarefree positive integer in the square class of $A$. Discard the offsets in that class. At each remaining represented offset $a$, Theorem~\ref{crit} and the signs of its last two tests give
+\[
+ a\le A/D\ \Longrightarrow\ A/a-D\in\Sq,\qquad
+ a\ge A/D\ \Longrightarrow\ Da/A-1\in\Sq .
+\]
+At equality both tests give zero. Use the first applicable row below. Every entry in the two lists belongs to $\E$ and avoids the square class $c$.
+\[
+\begin{array}{c|c|c|c|c}
+ c &\text{lower list}&j&\text{upper list}&j\\\hline
+ 1 & 8,10,20,40 &3&41,45,61,65&5\\
+ 5 &36,40,72,90 &5&97,98,100,101&3\\
+ 10&18,20,36,45 &5&49,50,52,53&3\\
+ 29,37,41&4,5,10,20&3&20,25,40,45&4\\
+ \text{other}&4,5,10,20&3&25,29,37,41&3
+\end{array}
+\]
+If $A/D$ is at least the largest lower entry, use the lower list in reverse order. Its reciprocals have the spacings of \eqref{four}, so the same holds after multiplication by $A$ and subtraction of $D$. Otherwise use the upper list in increasing order, multiplied by $D/A$ and translated by $-1$. Either way \eqref{four} excludes simultaneous representation.
+\end{proof}
+
+\section{Disjoint dilations}
+\enlargethispage{8pt}
+
+\begin{proof}[Proof of the asymptotic assertion of Theorem~\ref{bound}]
+Among $a\le N$ the first test succeeds at most $\sqrt N$ times, since $a$ would have to be $c$ times a square. The second test succeeds at most $N^{3/5+o(1)}$ times, by the uniform bound of Bombieri and Zannier \cite{BZ} for squares in an arithmetic progression of length $N$. Indeed, if $D/A=u/v$ in positive integers, multiply by $v^2$ to obtain $uv a-v^2$. A rational square which is an integer is an integer square. We can discard any negative initial segment and count a possible zero separately.
+
+For the third test, take $k\in\E$ with $k\le N/20$, $3\mid v_2(k)$ and $2\mid v_5(k)$, using $v_p$ for the exponent of $p$. All four offsets
+\[
+                    4k,\quad5k,\quad10k,\quad20k
+\]
+belong to $\E$. The four tests $A/a-D$ in reverse order have form \eqref{four} with $j=3$ and $d=A/(20k)$. At least one fails. These quadruples are pairwise disjoint. The pairs $(v_2(a)\bmod3,v_5(a)\bmod2)$ inside one quadruple are respectively $(2,0),(0,1),(1,1),(2,1)$. Thus $a$ determines its multiplier and hence $k$.
+
+By the Landau--Ramanujan theorem \cite{Landau}, $E(T)\sim C T/\sqrt{\log T}$ for a positive constant $C$. Multiplication and exact division by 2 and 5 preserve membership in $\E$ by the two-squares theorem. Thus for fixed $i,h\ge0$, inclusion-exclusion gives the limiting fraction of $k$ in $\E$ with $v_2(k)=i,v_5(k)=h$ as
+\[
+          (1-1/2)(1-1/5)2^{-i}5^{-h}.
+\]
+The two tails beyond a fixed cutoff $B$ have upper limiting fractions at most $2^{-B}$ and $5^{-B}$ by divisibility. Summing over multiples of three and two respectively, the fraction of eligible $k$ in $\E\cap[1,N/20]$ tends to
+\[
+             \frac{1-1/2}{1-2^{-3}}\frac{1-1/5}{1-5^{-2}}
+             =\frac{10}{21}.
+\]
+Since $E(N/20)/E(N)\to1/20$, at least $(1/42-o(1))E(N)$ offsets fail the third test. Removing all successes of the first two costs $o(E(N))$, uniformly as claimed.
+\end{proof}
+
+\section{Even quartics and odd-degree extensions}
+
+The shift $4T^2(T^2-1)$ of Gupta \cite{Gupta} uses a different parameter space. A bound for this method follows from the same arithmetic progression estimate.
+
+\begin{prop}\label{quartic}
+Let $P(T)=bT^4+cT^2+e$ with $b,c,e\in\Q$ and $b\ne0$. At most $N^{3/5+o(1)}$ integers $1\le a\le N$ have $P(T)+a$ a sum of two squares in $\Q(T)$, uniformly in the coefficients. The same holds after any invertible rational affine change of $T$.
+\end{prop}
+\begin{proof}
+A polynomial $F$ that is a sum of two squares in $\Q(T)$ is the norm of a polynomial in $\Q(i)[T]$. Indeed write $F=g\bar g$ for a rational function $g$ over $\Q(i)$. The leading coefficient of $F$ is the norm of the quotient of the leading coefficients in $g$. Among its monic irreducible factors over $\Q(i)$, conjugate pairs occur with equal exponents, and conjugation-fixed factors have even exponents, since their orders in $g$ and $\bar g$ are equal. Taking one factor of each pair with its full multiplicity and half the exponent for each fixed factor proves the assertion.
+
+If any $a$ works then $b$ is a positive rational norm. Divide the quadratic with norm $P+a$ by its leading coefficient to obtain
+\[
+     (P+a)/b=(T^2+u)^2+(vT+w)^2,\qquad u,v,w\in\Q.
+\]
+Indeed the monic quadratic has real linear coefficient zero by the missing cubic term. The missing linear term gives $vw=0$. If $w=0$, then $(e+a)/b$ is a square. If $v=0$, then $u=c/(2b)$ and $(e+a)/b-(c/(2b))^2$ is a square. Both tests give rational arithmetic progressions with positive difference. Clear denominators by a square and apply \cite{BZ} to each as before. An affine change of variable gives a field automorphism.
+\end{proof}
+
+There is also a common obstruction to introducing auxiliary parameters. Let $K$ be either function field above, let $L/K$ be a finite extension of odd degree $2h+1$ and let $f\in K^\times$. If $f$ is a sum of two squares in $L$, it already is one in $K$. Indeed $-1$ is not a square in either field, as $K$ is rational over $\Q$ (the conic has the point $(1,0)$) and the extension degree is odd. Taking the norm to $K$ of a norm from $L(i)$ to $L$ shows by transitivity that $f^{2h+1}$ is a norm from $K(i)$. Divide by the norm of $f^h$. Thus passing to a cover of odd degree preserves both obstructions.
+
+\section{Verification and scope}
+
+The Lean declaration \code{Erdos675.Conic.cutoff} proves the contradiction from the three square tests on $\E\cap[1,101]$, with the three cases of \eqref{four} as explicit hypotheses. It checks the offsets, both orders of the threshold comparison and the square-class exclusions. The declaration \code{dilate} checks the third-test contradiction on each scaled quadruple, assuming the case $j=3$. The field arguments, the cited results, disjointness, asymptotic counting and Proposition~\ref{quartic} are paper proofs. The original translation question remains open.
+
+\smallskip
+\noindent\textbf{Provenance.} Juan Rusakiewicz Serna directed the project. OpenAI Codex (GPT-6 series) developed the arguments, drafted the paper and wrote and tested the Lean proofs. This draft awaits independent review.
+
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{Gupta} M.~Gupta, \href{https://github.com/mnn31/erdos-notes/blob/6121af6f490d65db87401368c818f36498e15a15/results/0675-4/WRITEUP.md}{Notes on Erd\H os 675(a), Remark 9} and \href{https://github.com/mnn31/erdos-notes/blob/6121af6f490d65db87401368c818f36498e15a15/results/0675-5/WRITEUP.md}{Lemma G}, November 2026.
+\bibitem{First} J.~Rusakiewicz Serna, \href{https://github.com/jrusakie/erdos-675/blob/1bc3172594bfcfbbab1209069dc686fdc0689538/675.pdf}{Translations of sums of two squares and sparse changes of prime partitions}, Section 2, December 2026.
+\bibitem{GX} E.~Gonz\'alez-Jim\'enez and X.~Xarles, \href{https://arxiv.org/abs/1301.5122}{On a conjecture of Rudin on squares in arithmetic progressions}, \emph{LMS J. Comput. Math.} \textbf{17} (2014), 58--76, Proposition 5 of the preprint.
+\bibitem{BZ} E.~Bombieri and U.~Zannier, \href{https://www.bdim.eu/item?fmt=pdf\&id=RLIN_2002_9_13_2_69_0}{A note on squares in arithmetic progressions, II}, \emph{Rend. Lincei Mat. Appl.} \textbf{13} (2002), 69--75.
+\bibitem{Landau} E.~Landau, \"Uber die Einteilung der positiven ganzen Zahlen in vier Klassen nach der Mindestzahl der zu ihrer additiven Zusammensetzung erforderlichen Quadrate, \emph{Arch. Math. Phys.} \textbf{13} (1908), 305--312.
+\end{thebibliography}
+\end{document}

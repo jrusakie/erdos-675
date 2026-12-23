@@ -4,6 +4,7 @@ set -euo pipefail
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-1}"
 cd "$(dirname "$0")"
 python3 -I experiments/verify.py
+python3 -I experiments/conic.py
 cd lean
 lean --version
 lake build Erdos675
@@ -15,8 +16,16 @@ import re
 import sys
 
 with open(sys.argv[1], encoding="utf-8") as source:
-    got = re.findall(r"'(.*?)' depends on axioms: \[(.*?)\]", source.read())
+    source_text = source.read()
+    got = re.findall(r"'(.*?)' depends on axioms: \[(.*?)\]", source_text)
+    got += [(name, "") for name in re.findall(r"'(.*?)' does not depend on any axioms", source_text)]
 expected = {
+    "Erdos675.Conic.low",
+    "Erdos675.Conic.high",
+    "Erdos675.Conic.separate",
+    "Erdos675.Conic.gap",
+    "Erdos675.Conic.cutoff",
+    "Erdos675.Conic.dilate",
     "Erdos675.erdos_675.parts.ii",
     "Erdos675.erdos_675.both",
     "Erdos675.few_small",
@@ -58,7 +67,7 @@ expected = {
 if {name for name, _ in got} != expected:
     raise SystemExit("Missing conclusion in the axiom report")
 for name, axioms in got:
-    if not set(axioms.split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}:
+    if axioms and not set(axioms.split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}:
         raise SystemExit("Unexpected axioms in " + name)
 print("Axiom lists checked.")
 PY

@@ -17,6 +17,14 @@ A positive shift $t$ is an $n$-return for $A$ if $a$ and $a+t$ have the same mem
 
 The [Liu note](https://leon2k2k2k.github.io/assets/pdf/erdos/erdos675a.pdf) and [Gupta's notes](https://github.com/mnn31/erdos-notes/tree/6121af6f490d65db87401368c818f36498e15a15/results) precede the obstruction argument. Gupta obtained the exponent $2/3$ and an infinite family for length seven. The affirmative basic partition answer was announced by [Price](https://erdosproblems.ai/wiki/problems/integer_sequences/E0675/claims/2026_07_27_price) and treated separately by [Yu](https://doi.org/10.5281/zenodo.24763438). The elementary Lean construction adapts Yu's averaging argument to two disjoint sets of primes of subpolynomial size.
 
+### [How far can rational identities on Pell conics translate sums of two squares?](675-conic.pdf) · [LaTeX](675-conic.tex)
+
+For positive rational A and D, take the shift `A Y²` on the conic `X² − D Y² = 1`. The paper gives a three-part test for a positive sum of two squares to remain a sum of two squares of rational functions after this shift. **Every parameter choice misses at least one such position through 101.** The fraction missed is at least 1/42 − o(1) as the block grows, uniformly in the parameters. This limits the method used for the nine-term returns. Specializing to individual integral points may allow further representations.
+
+For even quartics, at most `N^(3/5 + o(1))` offsets up to N admit a rational identity. Both obstructions persist under odd-degree extensions of the relevant function field.
+
+The finite argument uses three four-position results from [González-Jiménez and Xarles, Proposition 5](https://arxiv.org/abs/1301.5122). The [independent table check](experiments/conic.py) also verifies the valuation pairs and the factor 1/42.
+
 ### [Power-free blocks with a prescribed prime position](675-squarefree.pdf) · [LaTeX](675-squarefree.tex)
 
 * A copy of the initial $k$-free word of length $N$ can begin at a prime with $\log t\ll_k N^{1/k}$. The proof uses Gallagher's theorem, including its exceptional-zero term. It extends to words with prescribed removals and a position specified in advance subject to the local conditions in Theorem 4.
@@ -34,6 +42,7 @@ Lean 4 and Mathlib are pinned to **v4.34.1**. The declarations use the namespace
 | [Partition](lean/Erdos675.lean) | The statement of part (ii) in Formal Conjectures, strengthened to both colours. |
 | [Rows](lean/Erdos675/Rows.lean) and [transfer](lean/Erdos675/Transfer.lean) | Quantitative sparsity, disjoint supports, simultaneous valuation preservation. |
 | [Returns](lean/Erdos675/Returns.lean), [obstruction](lean/Erdos675/Obstruction.lean), [relaxation](lean/Erdos675/Relax.lean) | Infinite square returns through nine, inert prime powers, and recurrence with a sparse tail of conditions removed. |
+| [Conic](lean/Erdos675/Conic.lean) | The cutoff at 101 from the square tests and three explicit pattern hypotheses, and the obstruction for each dilation. The function-field criterion and asymptotic estimates are paper proofs. |
 | [Finite prime sieve](lean/Erdos675/Prime.lean) | An implication from a Fourier expansion, aggregate error, alignment and mass bounds to a surviving point. Includes the potentially small exceptional factor. |
 | [Projection](lean/Erdos675/Moments.lean) | Exact orthogonality and cancellation on the boundary of a family of subsets with a cost cutoff. |
 

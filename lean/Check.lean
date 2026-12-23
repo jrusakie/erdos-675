@@ -112,3 +112,21 @@ set_option pp.proofs false
 
 #check Erdos675.Kernel.boundary_window
 #print axioms Erdos675.Kernel.boundary_window
+
+#check Erdos675.Conic.low
+#print axioms Erdos675.Conic.low
+
+#check Erdos675.Conic.high
+#print axioms Erdos675.Conic.high
+
+#check Erdos675.Conic.separate
+#print axioms Erdos675.Conic.separate
+
+#check Erdos675.Conic.gap
+#print axioms Erdos675.Conic.gap
+
+#check Erdos675.Conic.cutoff
+#print axioms Erdos675.Conic.cutoff
+
+#check Erdos675.Conic.dilate
+#print axioms Erdos675.Conic.dilate
